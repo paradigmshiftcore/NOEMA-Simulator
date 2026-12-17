@@ -1,5 +1,5 @@
-import {cardCapacity,validateLoadout,modCapacity,INITIAL_EQUIP_CAPACITY_GB,compile,state,play,next,initEnemies,selectEnemy,initDeck,playHand,discardHand,createTeam,teamPlay,teamNext,teamSelectEnemy,ops,measure as engineMeasure} from './engine.js?v=0637';
-const original=await fetch('./data.json?v=0637').then(r=>r.json());let db=original;try{db=JSON.parse(localStorage.getItem('noema-db-v18'))||original}catch{}
+import {cardCapacity,validateLoadout,modCapacity,INITIAL_EQUIP_CAPACITY_GB,compile,state,play,next,initEnemies,selectEnemy,initDeck,playHand,discardHand,createTeam,teamPlay,teamNext,teamSelectEnemy,ops,measure as engineMeasure} from './engine.js?v=0638';
+const original=await fetch('./data.json?v=0638').then(r=>r.json());let db=original;try{db=JSON.parse(localStorage.getItem('noema-db-v18'))||original}catch{}
 if(db!==original){for(const id of ['v2-35','double-recall']){const m=db.mods.find(x=>x.id===id),official=original.mods.find(x=>x.id===id);if(m&&official){m.effects=official.effects;m.description=official.description}}for(const m of db.mods){const official=original.mods.find(x=>x.id===m.id);if(m.capacityGB==null&&official){m.capacityGB=official.capacityGB;if(['terminal-burst','burst-virus','entity-burst'].includes(m.id))m.costDelta=official.costDelta}}}
 const capacity=INITIAL_EQUIP_CAPACITY_GB;
 function frameCards(f,override){return db.cards.filter(c=>c.frame===f).map(c=>compile(c,override&&c.id===cid?override:builds[c.id]||[]))}
