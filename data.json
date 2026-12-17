@@ -1,0 +1,792 @@
+{
+  "version": 1,
+  "frames": [
+    [
+      "REI",
+      "白夜",
+      18,
+      35
+    ],
+    [
+      "AEGIS",
+      "艾吉斯",
+      8,
+      30
+    ],
+    [
+      "NYX",
+      "妮克斯",
+      12,
+      45
+    ],
+    [
+      "ECHO",
+      "回声",
+      12,
+      40
+    ],
+    [
+      "IRIS",
+      "鸢尾",
+      20,
+      25
+    ],
+    [
+      "VERA",
+      "维拉",
+      15,
+      50
+    ]
+  ],
+  "cards": [
+    {
+      "id": "REI0",
+      "frame": "REI",
+      "name": "剑影生成",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "resource",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "id": "REI1",
+      "frame": "REI",
+      "name": "万象归一",
+      "cost": 2,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "damage",
+          "n": 35,
+          "scale": "resource"
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ]
+    },
+    {
+      "id": "REI2",
+      "frame": "REI",
+      "name": "剑影护体",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "shield",
+          "n": 90
+        }
+      ]
+    },
+    {
+      "id": "REI3",
+      "frame": "REI",
+      "name": "回收协议",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "cool",
+          "n": 20
+        }
+      ]
+    },
+    {
+      "id": "AEGIS0",
+      "frame": "AEGIS",
+      "name": "冲击蓄能",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "resource",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "id": "AEGIS1",
+      "frame": "AEGIS",
+      "name": "冲击打击",
+      "cost": 2,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "damage",
+          "n": 30,
+          "scale": "resource"
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ]
+    },
+    {
+      "id": "AEGIS2",
+      "frame": "AEGIS",
+      "name": "壁垒展开",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "shield",
+          "n": 90
+        }
+      ]
+    },
+    {
+      "id": "AEGIS3",
+      "frame": "AEGIS",
+      "name": "热交换",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "cool",
+          "n": 20
+        }
+      ]
+    },
+    {
+      "id": "NYX0",
+      "frame": "NYX",
+      "name": "未来标记",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "resource",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "id": "NYX1",
+      "frame": "NYX",
+      "name": "预言狙击",
+      "cost": 2,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "damage",
+          "n": 45,
+          "scale": "resource"
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ]
+    },
+    {
+      "id": "NYX2",
+      "frame": "NYX",
+      "name": "预测屏障",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "shield",
+          "n": 90
+        }
+      ]
+    },
+    {
+      "id": "NYX3",
+      "frame": "NYX",
+      "name": "命运观测",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "cool",
+          "n": 20
+        }
+      ]
+    },
+    {
+      "id": "ECHO0",
+      "frame": "ECHO",
+      "name": "记忆读取",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "resource",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "id": "ECHO1",
+      "frame": "ECHO",
+      "name": "残响打击",
+      "cost": 2,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "damage",
+          "n": 40,
+          "scale": "resource"
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ]
+    },
+    {
+      "id": "ECHO2",
+      "frame": "ECHO",
+      "name": "记忆屏障",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "shield",
+          "n": 90
+        }
+      ]
+    },
+    {
+      "id": "ECHO3",
+      "frame": "ECHO",
+      "name": "深层记录",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "cool",
+          "n": 20
+        }
+      ]
+    },
+    {
+      "id": "IRIS0",
+      "frame": "IRIS",
+      "name": "感染植入",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "resource",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "id": "IRIS1",
+      "frame": "IRIS",
+      "name": "病毒爆发",
+      "cost": 2,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "damage",
+          "n": 25,
+          "scale": "resource"
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ]
+    },
+    {
+      "id": "IRIS2",
+      "frame": "IRIS",
+      "name": "隔离屏障",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "shield",
+          "n": 90
+        }
+      ]
+    },
+    {
+      "id": "IRIS3",
+      "frame": "IRIS",
+      "name": "病毒回收",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "cool",
+          "n": 20
+        }
+      ]
+    },
+    {
+      "id": "VERA0",
+      "frame": "VERA",
+      "name": "热能聚集",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "resource",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "id": "VERA1",
+      "frame": "VERA",
+      "name": "红莲爆发",
+      "cost": 2,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "damage",
+          "n": 50,
+          "scale": "resource"
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ]
+    },
+    {
+      "id": "VERA2",
+      "frame": "VERA",
+      "name": "耐热装甲",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "shield",
+          "n": 90
+        }
+      ]
+    },
+    {
+      "id": "VERA3",
+      "frame": "VERA",
+      "name": "紧急散热",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "cool",
+          "n": 20
+        }
+      ]
+    }
+  ],
+  "mods": [
+    {
+      "id": "m0",
+      "name": "绝对边界",
+      "family": "壁垒",
+      "kind": "replace",
+      "op": "damage",
+      "to": "shield",
+      "ranges": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ],
+        [
+          65,
+          85
+        ],
+        [
+          85,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "m1",
+      "name": "未来剑冢",
+      "family": "时序",
+      "kind": "delay",
+      "op": "damage",
+      "ranges": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ],
+        [
+          65,
+          85
+        ],
+        [
+          85,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "m2",
+      "name": "永恒剑域",
+      "family": "递归",
+      "kind": "persist",
+      "op": "damage",
+      "ranges": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ],
+        [
+          65,
+          85
+        ],
+        [
+          85,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "m3",
+      "name": "灾变剑雨",
+      "family": "异常",
+      "kind": "random",
+      "op": "damage",
+      "ranges": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ],
+        [
+          65,
+          85
+        ],
+        [
+          85,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "m4",
+      "name": "输出增幅",
+      "family": "原初",
+      "kind": "multiply",
+      "op": "damage",
+      "ranges": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ],
+        [
+          65,
+          85
+        ],
+        [
+          85,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "m5",
+      "name": "双重壁垒",
+      "family": "壁垒",
+      "kind": "multiply",
+      "op": "shield",
+      "ranges": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ],
+        [
+          65,
+          85
+        ],
+        [
+          85,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "m6",
+      "name": "并行生成",
+      "family": "递归",
+      "kind": "multiply",
+      "op": "resource",
+      "ranges": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ],
+        [
+          65,
+          85
+        ],
+        [
+          85,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "m7",
+      "name": "红线引擎",
+      "family": "超频",
+      "kind": "multiply",
+      "op": "damage",
+      "ranges": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ],
+        [
+          65,
+          85
+        ],
+        [
+          85,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "m8",
+      "name": "热优化",
+      "family": "循环",
+      "kind": "append",
+      "op": "cool",
+      "ranges": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ],
+        [
+          65,
+          85
+        ],
+        [
+          85,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "m9",
+      "name": "双生意识",
+      "family": "共鸣",
+      "kind": "append",
+      "op": "resource",
+      "ranges": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ],
+        [
+          65,
+          85
+        ],
+        [
+          85,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "m10",
+      "name": "防护矩阵",
+      "family": "壁垒",
+      "kind": "append",
+      "op": "shield",
+      "ranges": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ],
+        [
+          65,
+          85
+        ],
+        [
+          85,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "m11",
+      "name": "无损递归",
+      "family": "递归",
+      "kind": "retain",
+      "op": "consume",
+      "ranges": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ],
+        [
+          65,
+          85
+        ],
+        [
+          85,
+          100
+        ]
+      ]
+    }
+  ],
+  "weights": [
+    45,
+    30,
+    15,
+    7,
+    2.7,
+    0.3
+  ]
+}
