@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const src=await readFile(new URL('../engine.js',import.meta.url),'utf8');
+const {state,initEnemies,applyStatus,compile,play,next}=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'));
+const db=JSON.parse(await readFile(new URL('../data.json',import.meta.url),'utf8'));
+const make=()=>state(12,12,35,4,1,'REI',100);
+const multi=()=>{const s=make();initEnemies(s,[{id:'a',hp:2000},{id:'b',hp:2000}]);return s};
+const s=multi(),m=db.mods.find(x=>x.id==='entity-burst');s.marks=8;play(s,compile(db.cards.find(c=>c.id===m.card),[{...m,value:1}]));next(s);assert.deepEqual(s.enemies.map(x=>x.hp),[1800,1800]);
+const t=multi();applyStatus(t,'sing',12);assert.deepEqual(t.enemies.map(x=>x.hp),[1700,1700]);
+const u=make();u.shield=480;next(u);assert.equal(u.shield,0);
+console.log('PASS: area entity, area singularity, ordinary shield expiration');
