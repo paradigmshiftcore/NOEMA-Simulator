@@ -166,3 +166,27 @@ export const INITIAL_EQUIP_CAPACITY_GB=32;
 export function modCapacity(m){const n=m.capacityGB??(m.kind==='aux'?2:m.tier===2?5:m.tier===1?3:2);if(!Number.isSafeInteger(n)||n<1)throw Error('MOD搭载容量必须为正整数');return n}
 export function cardCapacity(c){const base=c.baseCapacityGB??1;if(!Number.isSafeInteger(base)||base<1)throw Error('基础卡牌容量无效');const total=base+(c.compiledMods||[]).reduce((n,m)=>n+modCapacity(m),0);if(!Number.isSafeInteger(total))throw Error('卡牌容量无效');return total}
 export function validateLoadout(cards,capacity=INITIAL_EQUIP_CAPACITY_GB){if(!Number.isSafeInteger(capacity)||capacity<0)throw Error('AI搭载容量无效');if(!Array.isArray(cards)||!cards.length)throw Error('卡组至少需要一张卡牌');let used=0,ids=new Set();for(const c of cards){used+=cardCapacity(c);if(!Number.isSafeInteger(used))throw Error('卡组容量无效');for(const m of c.compiledMods||[]){if(m.uid!=null){if(ids.has(m.uid))throw Error('同一MOD实例不能重复搭载');ids.add(m.uid)}}}if(used>capacity)throw Error('AI搭载容量超限：'+used+'/'+capacity+'GB');return {used,capacity,remaining:capacity-used}}
+
+/* Dive reward state is separate from battle state. Only an explicit choice grants a reward. */
+export function createDive(actorIds,initialCapacity=INITIAL_EQUIP_CAPACITY_GB){
+ if(!Array.isArray(actorIds)||!actorIds.length||actorIds.some(id=>typeof id!=='string'||!id)||new Set(actorIds).size!==actorIds.length||!Number.isSafeInteger(initialCapacity)||initialCapacity<1)throw Error('无效Dive配置');
+ return {actors:actorIds.map(id=>({id,baseCapacityGB:initialCapacity,bonusCapacityGB:0})),pending:null,claimed:[],grants:[]};
+}
+export function diveCapacity(dive,actorId){
+ const a=dive.actors.find(a=>a.id===actorId);if(!a)throw Error('未知AI');
+ const n=a.baseCapacityGB+a.bonusCapacityGB;if(!Number.isSafeInteger(n)||n<1)throw Error('无效容量');return n;
+}
+export function offerDiveRewards(dive,offer){
+ if(dive.pending||!offer||typeof offer.id!=='string'||!offer.id||dive.claimed.includes(offer.id)||!Array.isArray(offer.options)||!offer.options.length)throw Error('无效或重复奖励');
+ const ids=new Set();for(const o of offer.options){if(typeof o.id!=='string'||!o.id||ids.has(o.id))throw Error('无效奖励选项');ids.add(o.id);if(o.type==='capacity'){diveCapacity(dive,o.actorId);if(!Number.isSafeInteger(o.amount)||o.amount<1)throw Error('无效容量奖励')}else if(!['mod','deckEdit','memory','personality','currency','repair'].includes(o.type))throw Error('未知奖励类型')}
+ dive.pending=clone(offer);
+}
+export function chooseDiveReward(dive,optionId){
+ const offer=dive.pending,o=offer?.options.find(o=>o.id===optionId);if(!o)throw Error('无效奖励选择');
+ if(o.type==='capacity'){const a=dive.actors.find(a=>a.id===o.actorId);const next=diveCapacity(dive,o.actorId)+o.amount;if(!Number.isSafeInteger(next))throw Error('容量数值超出安全范围');a.bonusCapacityGB+=o.amount}
+ else dive.grants.push({offerId:offer.id,...clone(o)});
+ dive.claimed.push(offer.id);dive.pending=null;return clone(o);
+}
+export function initDiveDeck(s,dive,actorId,cards){
+ const capacity=diveCapacity(dive,actorId);validateLoadout(cards,capacity);atomic(s,d=>{d.equipCapacityGB=capacity;initDeck(d,cards)});
+}
