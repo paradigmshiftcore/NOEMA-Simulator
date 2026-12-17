@@ -4499,6 +4499,370 @@
           1
         ]
       ]
+    },
+    {
+      "id": "aux-shield",
+      "name": "屏障强化",
+      "family": "壁垒",
+      "kind": "aux",
+      "tier": 0,
+      "op": "shield",
+      "match": {
+        "op": "shield"
+      },
+      "field": "n",
+      "mode": "multiply",
+      "description": "护盾效果提升40%",
+      "ranges": [
+        [
+          40,
+          40
+        ],
+        [
+          40,
+          40
+        ],
+        [
+          40,
+          40
+        ],
+        [
+          40,
+          40
+        ],
+        [
+          40,
+          40
+        ],
+        [
+          40,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "aux-heat",
+      "name": "热优化",
+      "family": "循环",
+      "kind": "aux",
+      "tier": 0,
+      "op": "status",
+      "match": null,
+      "field": null,
+      "mode": null,
+      "description": "升温减少10°C",
+      "cardField": "heat",
+      "ranges": [
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          10
+        ]
+      ]
+    },
+    {
+      "id": "aux-energy",
+      "name": "能源优化",
+      "family": "循环",
+      "kind": "aux",
+      "tier": 0,
+      "op": "status",
+      "match": null,
+      "field": null,
+      "mode": null,
+      "description": "电量消耗减少1Wh",
+      "cardField": "cost",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "aux-delay",
+      "name": "延迟增幅",
+      "family": "时序",
+      "kind": "aux",
+      "tier": 0,
+      "op": "delay",
+      "match": {
+        "op": "delay"
+      },
+      "field": "n",
+      "mode": "multiply",
+      "description": "延迟效果提升50%",
+      "ranges": [
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ]
+      ]
+    },
+    {
+      "id": "aux-duration",
+      "name": "时间延展",
+      "family": "时序",
+      "kind": "aux",
+      "tier": 0,
+      "op": "spawnEntity",
+      "match": {
+        "op": "spawnEntity"
+      },
+      "field": "turns",
+      "mode": "add",
+      "description": "实体持续次数+1",
+      "cardField": null,
+      "defaultValue": 3,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "aux-chance",
+      "name": "概率修正",
+      "family": "异常",
+      "kind": "aux",
+      "tier": 0,
+      "op": "random",
+      "match": {
+        "op": "random"
+      },
+      "field": "n",
+      "mode": "add",
+      "description": "追加攻击概率+20个百分点",
+      "cardField": null,
+      "defaultValue": 0,
+      "max": 100,
+      "ranges": [
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          20
+        ]
+      ]
+    },
+    {
+      "id": "aux-virus-rate",
+      "name": "病毒变种",
+      "family": "异常",
+      "kind": "aux",
+      "tier": 0,
+      "op": "status",
+      "match": {
+        "status": "virus"
+      },
+      "field": "rate",
+      "mode": "set",
+      "description": "病毒每层20% ATK",
+      "ranges": [
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          20
+        ]
+      ]
+    },
+    {
+      "id": "aux-entity-cap",
+      "name": "实体扩容",
+      "family": "原初",
+      "kind": "aux",
+      "tier": 0,
+      "op": "spawnEntity",
+      "match": {
+        "op": "spawnEntity",
+        "has": "cap"
+      },
+      "field": "cap",
+      "mode": "add",
+      "description": "实体容量+4",
+      "ranges": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "aux-link",
+      "name": "联动扩张",
+      "family": "共鸣",
+      "kind": "aux",
+      "tier": 0,
+      "op": "subscribe",
+      "match": {
+        "op": "subscribe"
+      },
+      "field": "n",
+      "mode": "add",
+      "description": "触发次数上限+1",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
     }
   ],
   "weights": [
