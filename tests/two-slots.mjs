@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const src=await readFile(new URL('../engine.js',import.meta.url),'utf8');
+const {compile}=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'));
+const d=JSON.parse(await readFile(new URL('../data.json',import.meta.url),'utf8'));
+const c=d.cards.find(c=>c.id==='REI1');
+const mk=id=>{const m=d.mods.find(m=>m.id===id);return {...m,value:m.ranges[0][0]}};
+const core=mk('status-virus'),aux=mk('aux-virus-rate'),aux2=mk('aux-virus-stack'),energy=mk('aux-energy');
+for(const slots of [[],[core],[null,energy],[core,aux]])assert.doesNotThrow(()=>compile(c,slots));
+for(const slots of [[core,aux,aux2],[aux,aux2],[null,core]])assert.throws(()=>compile(c,slots));
