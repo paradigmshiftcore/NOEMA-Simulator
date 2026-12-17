@@ -1566,7 +1566,7 @@
       "tier": 2,
       "kind": "recipe",
       "op": "damage",
-      "description": "每个刃元造成35伤害，追加25伤害，不额外附加印记",
+      "description": "每个刃元造成35%攻击力伤害，追加25%攻击力伤害，不额外附加印记",
       "effects": [
         {
           "op": "damage",
@@ -1622,7 +1622,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "damage",
-      "description": "每个刃元造成65伤害，额外升温15°C",
+      "description": "每个刃元造成65%攻击力伤害，额外升温15°C",
       "effects": [
         {
           "op": "damage",
@@ -1672,7 +1672,7 @@
       "tier": 2,
       "kind": "recipe",
       "op": "shield",
-      "description": "消耗全部刃元，每个提供60护盾",
+      "description": "消耗全部刃元，每个提供60%攻击力护盾",
       "effects": [
         {
           "op": "shield",
@@ -1721,7 +1721,7 @@
       "tier": 2,
       "kind": "recipe",
       "op": "damage",
-      "description": "每个刃元造成35伤害，保留一半刃元",
+      "description": "每个刃元造成35%攻击力伤害，保留一半刃元",
       "effects": [
         {
           "op": "damage",
@@ -1772,7 +1772,7 @@
       "tier": 2,
       "kind": "recipe",
       "op": "delay",
-      "description": "消耗全部刃元，下回合每个造成80伤害",
+      "description": "消耗全部刃元，下回合每个造成80%攻击力伤害",
       "effects": [
         {
           "op": "delay",
@@ -1828,7 +1828,7 @@
       "tier": 2,
       "kind": "recipe",
       "op": "random",
-      "description": "每个刃元造成35伤害，60%概率追加35伤害",
+      "description": "每个刃元造成35%攻击力伤害，60%概率追加35%攻击力伤害",
       "effects": [
         {
           "op": "random",
@@ -1884,7 +1884,7 @@
       "tier": 2,
       "kind": "recipe",
       "op": "persist",
-      "description": "部署刃域3回合，每回合每个造成28伤害，新刃元优先注入",
+      "description": "部署刃域3回合，每回合每个造成28%攻击力伤害，新刃元优先注入",
       "effects": [
         {
           "op": "persist",
@@ -1989,7 +1989,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "markExtra",
-      "description": "每层印记额外造成30伤害，额外升温10°C",
+      "description": "每层印记额外造成30%攻击力伤害，额外升温10°C",
       "effects": [
         {
           "op": "markExtra",
@@ -2038,7 +2038,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "markExtra",
-      "description": "每层印记额外提供25护盾",
+      "description": "每层印记额外提供25%攻击力护盾",
       "effects": [
         {
           "op": "markExtra",
@@ -2185,7 +2185,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "shield",
-      "description": "每个刃元提供80护盾，额外升温20°C",
+      "description": "每个刃元提供80%攻击力护盾，额外升温20°C",
       "effects": [
         {
           "op": "shield",
@@ -2234,7 +2234,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "shield",
-      "description": "每个刃元提供40护盾，下回合再次获得等量护盾",
+      "description": "每个刃元提供40%攻击力护盾，下回合再次获得等量护盾",
       "effects": [
         {
           "op": "shield",
@@ -2294,7 +2294,7 @@
       "tier": 2,
       "kind": "recipe",
       "op": "overflowBoost",
-      "description": "本回合溢流单体伤害+20；每第3个溢流刃元额外攻击一次",
+      "description": "本回合溢流单体伤害+20%攻击力；每第3个溢流刃元额外攻击一次",
       "effects": [
         {
           "op": "overflowBoost",
@@ -2339,7 +2339,7 @@
       "tier": 2,
       "kind": "recipe",
       "op": "overflowBoost",
-      "description": "本回合溢流单体伤害+20；结算温度达到70°C时伤害翻倍",
+      "description": "本回合溢流单体伤害+20%攻击力；结算温度达到70°C时伤害翻倍",
       "effects": [
         {
           "op": "overflowBoost",
@@ -2384,7 +2384,7 @@
       "tier": 2,
       "kind": "recipe",
       "op": "overflowBoost",
-      "description": "本回合溢流单体伤害+20；溢流伤害同时提供等量护盾",
+      "description": "本回合溢流单体伤害+20%攻击力；溢流伤害同时提供等量护盾",
       "effects": [
         {
           "op": "overflowBoost",
@@ -2429,7 +2429,7 @@
       "tier": 2,
       "kind": "recipe",
       "op": "overflowBoost",
-      "description": "本回合溢流单体伤害+20；每3个溢流刃元下回合生成1个",
+      "description": "本回合溢流单体伤害+20%攻击力；每3个溢流刃元下回合生成1个",
       "effects": [
         {
           "op": "overflowBoost",
@@ -2474,7 +2474,7 @@
       "tier": 2,
       "kind": "recipe",
       "op": "overflowBoost",
-      "description": "本回合溢流单体伤害+20；溢流延迟至下回合结束，伤害翻倍",
+      "description": "本回合溢流单体伤害+20%攻击力；溢流延迟至下回合结束，伤害翻倍",
       "effects": [
         {
           "op": "overflowBoost",
@@ -2519,7 +2519,7 @@
       "tier": 2,
       "kind": "recipe",
       "op": "overflowBoost",
-      "description": "本回合溢流单体伤害+20；每个溢流刃元50%概率追加攻击",
+      "description": "本回合溢流单体伤害+20%攻击力；每个溢流刃元50%概率追加攻击",
       "effects": [
         {
           "op": "overflowBoost",
