@@ -36,7 +36,7 @@ registerEffect('resource',(s,e,n)=>{let p={amount:n};emit(s,'resource',p);let ga
 registerEffect('overflowBoost',(s,e,n)=>{s.overflowPower+=n;if(e.mode)s.overflowMode=e.mode;s.hotMultiplier=e.hotMultiplier||2;if(e.status)s.overflowStatuses.push({id:e.status,n:e.stacks||1,rate:e.rate,skipDecay:e.skipDecay,threshold:e.threshold,burst:e.burst,potency:e.potency,extraChance:e.extraChance,early:e.early,spread:e.spread,broadcast:e.broadcast})});
 registerEffect('markRecall',(s,e,n)=>{let count=s.marks;s.marks=0;effects.get('resource')(s,e,Math.floor(count*e.n))});
 registerEffect('markBurst',(s,e,n)=>{enemyDamage(s,s.marks*n*s.attack/100);s.marks=0});
-registerEffect('markExtra',(s,e,n)=>{let k=s.marks;if(e.mode==='damage')enemyDamage(s,k*n*s.attack/100);if(e.mode==='shield')s.shield+=Math.floor(k*n*s.attack/100);if(e.mode==='resource')effects.get('resource')(s,e,Math.floor(k/n));if(e.mode==='energy'&&k>=n)effects.get('energy')(s,e,1)});
+registerEffect('markExtra',(s,e,n)=>{let k=s.marks;if(e.mode==='damage')enemyDamage(s,k*n*s.attack/100);if(e.mode==='shield')s.shield+=Math.floor(k*n*s.attack/100);if(e.mode==='resource')effects.get('resource')(s,e,Math.min(e.maxGenerated??Infinity,Math.floor(k/n)));if(e.mode==='energy'&&k>=n)effects.get('energy')(s,e,1)});
 registerEffect('markTransfer',(s,e,n)=>{s.otherMarks+=s.marks;s.marks=0});
 registerEffect('consume',(s,e,n,snapshot)=>{let used=Math.ceil(Math.min(s.res,n||snapshot)*(1-Math.min(100,e.retain||0)/100));s.res-=used;s.consumed+=used});
 registerEffect('cool',(s,e,n)=>{s.heat=Math.max(30,s.heat-n)});
@@ -96,7 +96,7 @@ function onEnemyDeath(s,t){if(!s.enemies)return;let target=s.enemies.find(x=>x!=
 
 registerEffect('markGroup',(s,e,n)=>enemyDamage(s,Math.floor(s.marks/e.group)*n*s.attack/100));
 registerEffect('markKeep',(s,e,n)=>effects.get('resource')(s,e,s.marks*n));
-registerEffect('markSchedule',(s,e,n)=>{let count=s.marks;if(e.consume)s.marks=0;s.queue.push({at:s.turn+1,children:[{op:e.to,n:count*n}],snapshot:1,origin:captureOrigin(s)})});
+registerEffect('markSchedule',(s,e,n)=>{let count=s.marks;if(e.consume)s.marks=0;s.queue.push({at:s.turn+1,children:[{op:e.to,n:Math.min(e.maxGenerated??Infinity,count*n)}],snapshot:1,origin:captureOrigin(s)})});
 registerEffect('markRandom',(s,e,n)=>{let count=s.marks;s.marks=0;for(let i=0;i<count;i++){enemyDamage(s,n*s.attack/100);if(rng(s)<.5)enemyDamage(s,n*s.attack/100)}});
 registerEffect('markShieldBurst',(s,e,n)=>{let count=s.marks;s.marks=0;let before=s.hpDamage+s.shieldDamage;enemyDamage(s,count*n*s.attack/100,true,e);s.shield+=Math.floor((s.hpDamage+s.shieldDamage-before)*(e.shieldRatio||0)/100)});
 registerEffect('statusBurst',(s,e,n)=>{let count=s.enemy.status[e.status]||0;consumeStatus(s,e.status);enemyDamage(s,count*n*s.attack/100,false)});
@@ -132,10 +132,10 @@ case 'markRecall':return '清除目标全部刃元印记，每层生成'+e.n+'�
 case 'markKeep':return '保留目标全部刃元印记，每层生成'+n+'个刃元';
 case 'markBurst':return '消耗目标全部刃元印记，每层造成'+amount(n)+'的伤害';
 case 'markGroup':return '目标每有'+e.group+'层刃元印记，额外造成'+amount(n)+'的伤害';
-case 'markExtra':return e.mode==='resource'?'目标每有'+n+'层刃元印记，额外生成1个刃元':e.mode==='energy'?'目标至少有'+n+'层刃元印记时返还1Wh电量':'目标每层刃元印记额外'+(e.mode==='shield'?'提供'+amount(n)+'的护盾':'造成'+amount(n)+'的伤害');
+case 'markExtra':return e.mode==='resource'?'目标每有'+n+'层刃元印记，额外生成1个刃元'+(e.maxGenerated!=null?'，单次最多'+e.maxGenerated+'个':''):e.mode==='energy'?'目标至少有'+n+'层刃元印记时返还1Wh电量':'目标每层刃元印记额外'+(e.mode==='shield'?'提供'+amount(n)+'的护盾':'造成'+amount(n)+'的伤害');
 case 'markShieldBurst':return '消耗目标全部刃元印记，每层造成'+amount(n)+'的伤害'+(e.shieldMultiplier?'，基础护盾伤害倍率为'+e.shieldMultiplier+'倍':'')+(e.shieldRatio?'，获得相当于实际生命与护盾伤害总和'+pct(e.shieldRatio)+'的护盾':'');
 case 'markRandom':return '消耗目标全部刃元印记，每层造成'+amount(n)+'的伤害，并有50%概率额外造成一次相同伤害';
-case 'markSchedule':return (e.consume?'消耗':'记录')+'目标当前全部刃元印记，下个玩家回合开始时，每层'+(e.to==='resource'?'生成'+n+'个刃元':'造成'+amount(n)+'的伤害');
+case 'markSchedule':return (e.consume?'消耗':'记录')+'目标当前全部刃元印记，下个玩家回合开始时，每层'+(e.to==='resource'?'生成'+n+'个刃元'+(e.maxGenerated!=null?'，单次最多'+e.maxGenerated+'个':''):'造成'+amount(n)+'的伤害');
 case 'delay':return '下个玩家回合开始时：'+nodes(e.children,n/100,unit);
 case 'random':return '执行以下效果，并有'+pct(n)+'概率额外执行一次（额外攻击不附加刃元印记）：'+nodes(e.children,k,unit);
 case 'settleStatus':return '立即结算目标全部'+label(e.status)+'伤害'+(e.decay===false?'，此次结算不清除层数':'，按正常结算规则处理层数');
