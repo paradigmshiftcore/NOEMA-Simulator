@@ -3135,6 +3135,199 @@
           1
         ]
       ]
+    },
+    {
+      "id": "recall-virus",
+      "card": "REI2",
+      "name": "病毒回路",
+      "family": "异常",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "markStatus",
+      "description": "移除全部印记生成等量刃元，每层附加1病毒",
+      "effects": [
+        {
+          "op": "markStatus",
+          "n": 1,
+          "status": "virus"
+        },
+        {
+          "op": "markRecall",
+          "n": 1
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "recall-unstable",
+      "card": "REI2",
+      "name": "防御剥离",
+      "family": "壁垒",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "markStatus",
+      "description": "移除全部印记生成等量刃元，每2层附加1失稳",
+      "effects": [
+        {
+          "op": "markStatus",
+          "n": 2,
+          "status": "unstable"
+        },
+        {
+          "op": "markRecall",
+          "n": 1
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "recall-delay",
+      "card": "REI2",
+      "name": "因果逆转",
+      "family": "时序",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "markRecall",
+      "description": "正常回收并立即结算全部潜损",
+      "effects": [
+        {
+          "op": "markRecall",
+          "n": 1
+        },
+        {
+          "op": "settleStatus",
+          "n": 1,
+          "status": "delay"
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "burst-virus",
+      "card": "REI3",
+      "name": "感染爆发",
+      "family": "异常",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "markBurst",
+      "description": "正常坍缩并立即结算病毒，不减少层数",
+      "effects": [
+        {
+          "op": "markBurst",
+          "n": 50
+        },
+        {
+          "op": "settleStatus",
+          "n": 1,
+          "status": "virus",
+          "decay": false
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
     }
   ],
   "weights": [
