@@ -1,0 +1,7 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const src=await readFile(new URL('../engine.js',import.meta.url),'utf8');
+const api=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'));
+const d=JSON.parse(await readFile(new URL('../data.json',import.meta.url),'utf8'));
+const run=(api,d)=>{let x=api.createDive(["a","b"]),offer={id:"boss1",options:[{id:"gb",type:"capacity",actorId:"a",amount:16},{id:"mod",type:"mod",modId:"example"},{id:"edit",type:"deckEdit"}]},reject=f=>{try{f();return false}catch{return true}},out=[];api.offerDiveRewards(x,offer);out.push(api.diveCapacity(x,"a")===32,reject(()=>api.chooseDiveReward(x,"bad")));api.chooseDiveReward(x,"mod");out.push(api.diveCapacity(x,"a")===32,x.grants.length===1,reject(()=>api.chooseDiveReward(x,"gb")),reject(()=>api.offerDiveRewards(x,offer)));api.offerDiveRewards(x,{...offer,id:"boss2"});api.chooseDiveReward(x,"gb");out.push(api.diveCapacity(x,"a")===48,api.diveCapacity(x,"b")===32);for(let i=0;i<10;i++){api.offerDiveRewards(x,{...offer,id:"extra"+i});api.chooseDiveReward(x,"gb")}out.push(api.diveCapacity(x,"a")===208,api.diveCapacity(api.createDive(["a"]),"a")===32);let c=api.compile(d.cards.find(c=>c.frame==="REI"),[]),s=api.state(12,0,35,4,1,"REI",100);api.initDiveDeck(s,x,"a",Array(40).fill(c));out.push(s.equipCapacityGB===208,reject(()=>api.initDiveDeck(s,x,"b",Array(40).fill(c))),s.equipCapacityGB===208);return out};
+assert.ok(run(api,d).every(Boolean));
