@@ -2554,6 +2554,356 @@
           1
         ]
       ]
+    },
+    {
+      "id": "status-break",
+      "frame": "REI",
+      "card": "REI1",
+      "name": "因果破坏",
+      "family": "递归",
+      "tier": 1,
+      "kind": "recipe",
+      "op": "damage",
+      "description": "释放全部刃元，每个造成35% ATK伤害，命中附加2层递损。",
+      "effects": [
+        {
+          "op": "damage",
+          "n": 35,
+          "scale": "resource",
+          "status": "break",
+          "stacks": 2
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "status-heat",
+      "frame": "REI",
+      "card": "REI1",
+      "name": "热能侵蚀",
+      "family": "超频",
+      "tier": 1,
+      "kind": "recipe",
+      "op": "damage",
+      "description": "释放全部刃元，每个造成35% ATK伤害，命中附加1层热蚀。",
+      "effects": [
+        {
+          "op": "damage",
+          "n": 35,
+          "scale": "resource",
+          "status": "heat",
+          "stacks": 1
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "status-shield",
+      "frame": "REI",
+      "card": "REI1",
+      "name": "结构瓦解",
+      "family": "壁垒",
+      "tier": 1,
+      "kind": "recipe",
+      "op": "damage",
+      "description": "释放全部刃元，每个造成35% ATK伤害，命中附加1层解构。",
+      "effects": [
+        {
+          "op": "damage",
+          "n": 35,
+          "scale": "resource",
+          "status": "shield",
+          "stacks": 1
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "status-leech",
+      "frame": "REI",
+      "card": "REI1",
+      "name": "意识汲取",
+      "family": "循环",
+      "tier": 1,
+      "kind": "recipe",
+      "op": "damage",
+      "description": "释放全部刃元，每个造成35% ATK伤害，命中附加1层汲取。",
+      "effects": [
+        {
+          "op": "damage",
+          "n": 35,
+          "scale": "resource",
+          "status": "leech",
+          "stacks": 1
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "status-delay",
+      "frame": "REI",
+      "card": "REI1",
+      "name": "延迟创伤",
+      "family": "时序",
+      "tier": 1,
+      "kind": "recipe",
+      "op": "damage",
+      "description": "释放全部刃元，每个造成35% ATK伤害，命中附加1层潜损。",
+      "effects": [
+        {
+          "op": "damage",
+          "n": 35,
+          "scale": "resource",
+          "status": "delay",
+          "stacks": 1
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "status-virus",
+      "frame": "REI",
+      "card": "REI1",
+      "name": "病毒载体",
+      "family": "异常",
+      "tier": 1,
+      "kind": "recipe",
+      "op": "damage",
+      "description": "释放全部刃元，每个造成35% ATK伤害，命中附加2层病毒。",
+      "effects": [
+        {
+          "op": "damage",
+          "n": 35,
+          "scale": "resource",
+          "status": "virus",
+          "stacks": 2
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "status-sing",
+      "frame": "REI",
+      "card": "REI1",
+      "name": "奇点投射",
+      "family": "原初",
+      "tier": 1,
+      "kind": "recipe",
+      "op": "damage",
+      "description": "释放全部刃元，每个造成35% ATK伤害，命中附加1层奇点。",
+      "effects": [
+        {
+          "op": "damage",
+          "n": 35,
+          "scale": "resource",
+          "status": "sing",
+          "stacks": 1
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
     }
   ],
   "weights": [
