@@ -4334,7 +4334,7 @@
       "id": "entity-burst",
       "card": "REI3",
       "name": "灾变核心",
-      "description": "消耗印记创建3回合实体，每回合全体每层25%",
+      "description": "消耗目标全部刃元印记，创建持续3回合的实体。每回合结束时，对所有存活敌人造成每层已消耗印记相当于自身攻击力25%的伤害。",
       "effects": [
         {
           "op": "spawnEntity",
@@ -4345,7 +4345,8 @@
               "op": "damage",
               "n": 25,
               "scale": "resource",
-              "noMark": true
+              "noMark": true,
+              "target": "all"
             }
           ]
         }
