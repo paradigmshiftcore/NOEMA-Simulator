@@ -100,10 +100,10 @@ registerEffect('markSchedule',(s,e,n)=>{let count=s.marks;if(e.consume)s.marks=0
 registerEffect('markRandom',(s,e,n)=>{let count=s.marks;s.marks=0;for(let i=0;i<count;i++){enemyDamage(s,n*s.attack/100);if(rng(s)<.5)enemyDamage(s,n*s.attack/100)}});
 registerEffect('markShieldBurst',(s,e,n)=>{let count=s.marks;s.marks=0;let before=s.hpDamage+s.shieldDamage;enemyDamage(s,count*n*s.attack/100,true,e);s.shield+=Math.floor((s.hpDamage+s.shieldDamage-before)*(e.shieldRatio||0)/100)});
 registerEffect('statusBurst',(s,e,n)=>{let count=s.enemy.status[e.status]||0;consumeStatus(s,e.status);enemyDamage(s,count*n*s.attack/100,false)});
-registerEffect('resourceRefund',(s,e,n,snapshot)=>effects.get('energy')(s,e,Math.floor(snapshot/n)));
+registerEffect('resourceRefund',(s,e,n,snapshot)=>effects.get('energy')(s,e,Math.min(s.cards.active?.cost??0,Math.floor(snapshot/n))));
 registerEffect('endPlayerTurn',s=>{s.turnEnded=true});
 registerEffect('shieldRetain',s=>{s.retainShield=true});
-registerEffect('shieldBreakWatch',(s,e,n,snapshot)=>{s.subscriptions.push({event:'shieldBroken',remaining:1,until:s.turn,children:[{op:'damage',n:snapshot*n}],snapshot:1})});
+registerEffect('shieldBreakWatch',(s,e,n,snapshot)=>{s.subscriptions.push({event:'shieldBroken',remaining:1,until:s.turn,children:[{op:'damage',n:snapshot*n}],snapshot:1,origin:captureOrigin(s)})});
 registerEffect('allStatus',(s,e,n,snapshot)=>{let original=s.enemy;for(const t of s.enemies||[original]){if(t.hp<=0)continue;s.enemy=t;applyStatus(s,e.status,Math.floor(snapshot/n))}s.enemy=original});
 
 export function damageAll(s,n,hit=false,opts={}){let original=s.enemy,total=0;try{for(const t of s.enemies||[original]){if(t.hp<=0)continue;s.enemy=t;total+=enemyDamage(s,n,hit,opts)}}finally{s.enemy=original}return total}
