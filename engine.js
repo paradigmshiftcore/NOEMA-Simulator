@@ -12,7 +12,7 @@ registerPatch('future',(e,m)=>[e,{op:'delay',n:100,children:[{op:e.op,n:m.value}
 registerPatch('delay',(e,m)=>({op:'delay',n:100+m.value,children:[e]}));
 registerPatch('persist',(e,m)=>({op:'persist',n:m.value,children:[e]}));
 registerPatch('random',(e,m)=>({op:'random',n:m.value,children:[e]}));
-export function compile(card,slots){let c=clone(card);for(const m of slots.filter(Boolean)){if(!Number.isFinite(m.value)||m.value<0)throw Error('Invalid MOD value');if(m.card&&m.card!==c.id)throw Error('卡牌不兼容');if(m.kind==='recipe'){c.effects=clone(m.effects);c.cost+=m.costDelta||0;c.heat+=m.heatDelta||0;c.description=m.description;continue}if(m.frame&&m.frame!==c.frame)throw Error('机体不兼容');if(m.kind==='append'){c.effects.push({op:m.op,n:m.value});continue}let fn=patches.get(m.kind);if(!fn)throw Error('Unknown patch '+m.kind);let found=false;function walk(es){return es.flatMap(e=>{if(e.children)return {...e,children:walk(e.children)};if(e.op!==m.op)return e;found=true;return fn(e,m)})}c.effects=walk(c.effects);if(!found)throw Error('不兼容: '+m.name)}return c}
+export function compile(card,slots){let c=clone(card);for(const m of slots.filter(Boolean)){if(!Number.isFinite(m.value)||m.value<0)throw Error('Invalid MOD value');if(m.excludeREI&&c.frame==='REI')throw Error('旧版MOD');if(m.card&&m.card!==c.id)throw Error('卡牌不兼容');if(m.kind==='recipe'){c.effects=clone(m.effects);c.cost+=m.costDelta||0;c.heat+=m.heatDelta||0;c.description=m.description;continue}if(m.frame&&m.frame!==c.frame)throw Error('机体不兼容');if(m.kind==='append'){c.effects.push({op:m.op,n:m.value});continue}let fn=patches.get(m.kind);if(!fn)throw Error('Unknown patch '+m.kind);let found=false;function walk(es){return es.flatMap(e=>{if(e.children)return {...e,children:walk(e.children)};if(e.op!==m.op)return e;found=true;return fn(e,m)})}c.effects=walk(c.effects);if(!found)throw Error('不兼容: '+m.name)}return c}
 export function state(cap,res,heat,energy,seed=12345,frame=''){return {frame,overflow:0,overflowDamage:0,overflowPower:20,overflowMode:'',overflowDelay:[],marks:0,otherMarks:0,cap,res:Math.max(0,Math.min(cap,res)),heat,energy,damage:0,shield:0,draw:0,heal:0,turn:1,queue:[],entities:[],log:[],events:0,seed:seed>>>0,lock:0,generated:0,consumed:0,paid:0,refunded:0}}
 function rng(s){s.seed=(Math.imul(s.seed,1664525)+1013904223)>>>0;return s.seed/4294967296}
 function budget(s){if(++s.events>500)throw Error('Event limit')}
@@ -24,7 +24,7 @@ registerEffect('markRecall',(s,e,n)=>{let count=s.marks;s.marks=0;effects.get('r
 registerEffect('markBurst',(s,e,n)=>{s.damage+=s.marks*n;s.marks=0});
 registerEffect('markExtra',(s,e,n)=>{let k=s.marks;if(e.mode==='damage')s.damage+=k*n;if(e.mode==='shield')s.shield+=k*n;if(e.mode==='resource')effects.get('resource')(s,e,Math.floor(k/n));if(e.mode==='energy'&&k>=n)effects.get('energy')(s,e,1)});
 registerEffect('markTransfer',(s,e,n)=>{s.otherMarks+=s.marks;s.marks=0});
-registerEffect('consume',(s,e,n,snapshot)=>{let used=Math.floor(Math.min(s.res,n||snapshot)*(1-Math.min(100,e.retain||0)/100));s.res-=used;s.consumed+=used});
+registerEffect('consume',(s,e,n,snapshot)=>{let used=Math.ceil(Math.min(s.res,n||snapshot)*(1-Math.min(100,e.retain||0)/100));s.res-=used;s.consumed+=used});
 registerEffect('cool',(s,e,n)=>{s.heat=Math.max(30,s.heat-n)});
 registerEffect('heat',(s,e,n)=>{s.heat=Math.min(100,s.heat+n)});
 registerEffect('energy',(s,e,n)=>{let gain=Math.max(0,Math.min(8-s.energy,n,Math.max(0,s.paid-s.refunded)));s.energy+=gain;s.refunded+=gain});
