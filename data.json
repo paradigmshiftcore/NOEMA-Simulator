@@ -4,7 +4,7 @@
     [
       "REI",
       "白夜",
-      18,
+      12,
       35
     ],
     [
@@ -42,13 +42,13 @@
     {
       "id": "REI0",
       "frame": "REI",
-      "name": "剑影生成",
+      "name": "刃元生成",
       "cost": 1,
       "heat": 10,
       "effects": [
         {
           "op": "resource",
-          "n": 3
+          "n": 4
         }
       ]
     },
@@ -73,25 +73,56 @@
     {
       "id": "REI2",
       "frame": "REI",
-      "name": "剑影护体",
+      "name": "逆流",
       "cost": 1,
-      "heat": 10,
+      "heat": 5,
       "effects": [
         {
-          "op": "shield",
-          "n": 90
+          "op": "markRecall",
+          "n": 1
         }
       ]
     },
     {
       "id": "REI3",
       "frame": "REI",
-      "name": "回收协议",
+      "name": "坍缩",
       "cost": 1,
       "heat": 10,
       "effects": [
         {
-          "op": "cool",
+          "op": "markBurst",
+          "n": 50
+        }
+      ]
+    },
+    {
+      "id": "REI4",
+      "frame": "REI",
+      "name": "相位屏障",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "shield",
+          "n": 40,
+          "scale": "resource"
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ]
+    },
+    {
+      "id": "REI5",
+      "frame": "REI",
+      "name": "溢流增幅",
+      "cost": 1,
+      "heat": 5,
+      "effects": [
+        {
+          "op": "overflowBoost",
           "n": 20
         }
       ]
@@ -382,33 +413,6 @@
       ]
     },
     {
-      "id": "extra0",
-      "frame": "REI",
-      "name": "递归剑式",
-      "cost": 1,
-      "heat": 10,
-      "effects": [
-        {
-          "op": "resource",
-          "n": 2
-        }
-      ]
-    },
-    {
-      "id": "extra1",
-      "frame": "REI",
-      "name": "无限剑域",
-      "cost": 1,
-      "heat": 10,
-      "effects": [
-        {
-          "op": "damage",
-          "n": 50,
-          "scale": "resource"
-        }
-      ]
-    },
-    {
       "id": "extra2",
       "frame": "AEGIS",
       "name": "反应装甲",
@@ -579,7 +583,7 @@
     },
     {
       "id": "m1",
-      "name": "未来剑冢",
+      "name": "未来刃冢",
       "family": "时序",
       "kind": "delay",
       "op": "damage",
@@ -612,7 +616,7 @@
     },
     {
       "id": "m2",
-      "name": "永恒剑域",
+      "name": "永恒刃域",
       "family": "递归",
       "kind": "persist",
       "op": "damage",
@@ -645,7 +649,7 @@
     },
     {
       "id": "m3",
-      "name": "灾变剑雨",
+      "name": "灾变刃雨",
       "family": "异常",
       "kind": "random",
       "op": "damage",
@@ -942,7 +946,7 @@
     },
     {
       "id": "extra0",
-      "name": "剑阵增幅",
+      "name": "刃阵增幅",
       "family": "递归",
       "kind": "multiply",
       "op": "damage",
@@ -1336,6 +1340,278 @@
           100
         ]
       ]
+    },
+    {
+      "id": "rei24",
+      "name": "空载启动",
+      "family": "循环",
+      "kind": "empty",
+      "op": "resource",
+      "ranges": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "frame": "REI"
+    },
+    {
+      "id": "rei25",
+      "name": "溢流超频",
+      "family": "超频",
+      "kind": "multiply",
+      "op": "overflowBoost",
+      "ranges": [
+        [
+          10,
+          15
+        ],
+        [
+          15,
+          20
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          25,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ]
+      ],
+      "frame": "REI"
+    },
+    {
+      "id": "rei26",
+      "name": "双重溢流",
+      "family": "递归",
+      "kind": "append",
+      "op": "overflowBoost",
+      "ranges": [
+        [
+          3,
+          5
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          16,
+          20
+        ],
+        [
+          20,
+          25
+        ]
+      ],
+      "frame": "REI"
+    },
+    {
+      "id": "rei27",
+      "name": "未来溢流",
+      "family": "时序",
+      "kind": "future",
+      "op": "resource",
+      "ranges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "frame": "REI"
+    },
+    {
+      "id": "rei28",
+      "name": "印记回收",
+      "family": "循环",
+      "kind": "multiply",
+      "op": "markRecall",
+      "ranges": [
+        [
+          10,
+          15
+        ],
+        [
+          15,
+          20
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          25,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ]
+      ],
+      "frame": "REI"
+    },
+    {
+      "id": "rei29",
+      "name": "印记崩解",
+      "family": "异常",
+      "kind": "multiply",
+      "op": "markBurst",
+      "ranges": [
+        [
+          10,
+          15
+        ],
+        [
+          15,
+          20
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          25,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ]
+      ],
+      "frame": "REI"
+    },
+    {
+      "id": "rei30",
+      "name": "相位增幅",
+      "family": "壁垒",
+      "kind": "multiply",
+      "op": "shield",
+      "ranges": [
+        [
+          10,
+          15
+        ],
+        [
+          15,
+          20
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          25,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ]
+      ],
+      "frame": "REI"
+    },
+    {
+      "id": "rei31",
+      "name": "原初分裂",
+      "family": "原初",
+      "kind": "append",
+      "op": "resource",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "frame": "REI"
     }
   ],
   "weights": [
