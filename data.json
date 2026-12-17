@@ -5641,6 +5641,86 @@
           50
         ]
       ]
+    },
+    {
+      "id": "aux-spread",
+      "name": "感染扩散",
+      "family": "异常",
+      "kind": "aux",
+      "tier": 0,
+      "op": "status",
+      "match": {
+        "status": "virus"
+      },
+      "field": "spread",
+      "mode": "set",
+      "description": "敌人死亡后转移自身施加的剩余病毒至首个存活敌人",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "aux-broadcast",
+      "name": "广域同步",
+      "family": "共鸣",
+      "kind": "aux",
+      "tier": 0,
+      "op": "status",
+      "match": {
+        "has": "status"
+      },
+      "field": "broadcast",
+      "mode": "set",
+      "description": "其他存活敌人获得一半状态层数，向下取整",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
     }
   ],
   "weights": [
