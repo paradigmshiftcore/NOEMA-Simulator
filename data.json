@@ -617,40 +617,6 @@
       "excludeREI": true
     },
     {
-      "id": "m2",
-      "name": "永恒刃域",
-      "family": "递归",
-      "kind": "persist",
-      "op": "damage",
-      "ranges": [
-        [
-          40,
-          50
-        ],
-        [
-          50,
-          60
-        ],
-        [
-          60,
-          70
-        ],
-        [
-          70,
-          80
-        ],
-        [
-          80,
-          90
-        ],
-        [
-          90,
-          100
-        ]
-      ],
-      "excludeREI": true
-    },
-    {
       "id": "m3",
       "name": "灾变刃雨",
       "family": "异常",
@@ -1837,62 +1803,6 @@
             {
               "op": "damage",
               "n": 35,
-              "scale": "resource",
-              "noMark": false
-            }
-          ]
-        },
-        {
-          "op": "consume",
-          "n": 0
-        }
-      ],
-      "heatDelta": 0,
-      "ranges": [
-        [
-          1,
-          1
-        ],
-        [
-          1,
-          1
-        ],
-        [
-          1,
-          1
-        ],
-        [
-          1,
-          1
-        ],
-        [
-          1,
-          1
-        ],
-        [
-          1,
-          1
-        ]
-      ]
-    },
-    {
-      "id": "v2-34",
-      "frame": "REI",
-      "card": "REI1",
-      "name": "永恒刃域",
-      "family": "原初",
-      "tier": 2,
-      "kind": "recipe",
-      "op": "persist",
-      "description": "部署刃域3回合，每回合每个造成28%攻击力伤害，新刃元优先注入",
-      "effects": [
-        {
-          "op": "persist",
-          "n": 100,
-          "children": [
-            {
-              "op": "damage",
-              "n": 28,
               "scale": "resource",
               "noMark": false
             }
@@ -4274,6 +4184,294 @@
       "frame": "REI",
       "kind": "recipe",
       "tier": 1,
+      "op": "overflowBoost",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "entity-gen",
+      "card": "REI0",
+      "name": "自主意识",
+      "description": "生成4刃元，每回合开始生成3刃元；独核，额外1Wh",
+      "effects": [
+        {
+          "op": "resource",
+          "n": 4
+        },
+        {
+          "op": "spawnEntity",
+          "n": 1,
+          "key": "auto-gen",
+          "unique": true,
+          "event": "turnStart",
+          "turns": 9999,
+          "children": [
+            {
+              "op": "resource",
+              "n": 3
+            }
+          ]
+        }
+      ],
+      "costDelta": 1,
+      "family": "原初",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 2,
+      "op": "resource",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "entity-blade",
+      "card": "REI1",
+      "name": "永恒刃域",
+      "description": "部署全部刃元，持续3回合，每回合末每刃28% ATK，容量12",
+      "effects": [
+        {
+          "op": "spawnEntity",
+          "n": 1,
+          "key": "blade-field",
+          "unique": true,
+          "from": "resource",
+          "cap": 12,
+          "inject": true,
+          "children": [
+            {
+              "op": "damage",
+              "n": 28,
+              "scale": "resource"
+            }
+          ]
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ],
+      "costDelta": 0,
+      "family": "原初",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 2,
+      "op": "spawnEntity",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "entity-burst",
+      "card": "REI3",
+      "name": "灾变核心",
+      "description": "消耗全部印记，持续3回合，每回合末每层25% ATK（当前单目标）",
+      "effects": [
+        {
+          "op": "spawnEntity",
+          "n": 1,
+          "from": "marks",
+          "children": [
+            {
+              "op": "damage",
+              "n": 25,
+              "scale": "resource",
+              "noMark": true
+            }
+          ]
+        }
+      ],
+      "costDelta": 0,
+      "family": "原初",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 2,
+      "op": "spawnEntity",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "entity-shield",
+      "card": "REI4",
+      "name": "自主壁垒",
+      "description": "部署全部刃元，持续3回合，每回合开始每刃25% ATK护盾",
+      "effects": [
+        {
+          "op": "spawnEntity",
+          "n": 1,
+          "key": "auto-shield",
+          "unique": true,
+          "from": "resource",
+          "event": "turnStart",
+          "children": [
+            {
+              "op": "shield",
+              "n": 25,
+              "scale": "resource"
+            }
+          ]
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ],
+      "costDelta": 0,
+      "family": "原初",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 2,
+      "op": "spawnEntity",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "entity-over",
+      "card": "REI5",
+      "name": "溢流奇点",
+      "description": "正常增幅，累计12次溢流命中生成持续3回合的奇点，每回合末120% ATK",
+      "effects": [
+        {
+          "op": "overflowBoost",
+          "n": 20
+        },
+        {
+          "op": "overflowCounter",
+          "n": 12,
+          "key": "overflow-sing",
+          "entity": {
+            "key": "sing",
+            "children": [
+              {
+                "op": "damage",
+                "n": 120
+              }
+            ]
+          }
+        }
+      ],
+      "costDelta": 0,
+      "family": "原初",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 2,
       "op": "overflowBoost",
       "ranges": [
         [
