@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const src=await readFile(new URL('../engine.js',import.meta.url),'utf8');
+const {createTeam,teamPlay,teamNext}=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'));
+const c={id:'test',frame:'REI',cost:1,heat:0,effects:[{op:'damage',n:35,scale:'resource',status:'virus',stacks:2}]};
+const t=createTeam([{id:'a',frame:'REI',cap:12,res:2,cards:[c]},{id:'b',frame:'REI',cap:12,res:3,cards:[c]}],[{id:'x',hp:2000},{id:'y',hp:2000}]);
+teamPlay(t,'a',t.actors[0].cards.hand[0].instanceId,'x');teamPlay(t,'b',t.actors[1].cards.hand[0].instanceId,'y');
+assert.equal(t.energy,2);assert.deepEqual(t.enemies.map(e=>e.marks),[2,3]);
+teamNext(t);assert.deepEqual(t.enemies.map(e=>e.hp),[1870,1805]);assert.equal(t.energy,4);assert.equal(t.actors[0].playerHP,1800);
+assert.deepEqual(t.enemies.map(e=>e.status.virus||0),[0,0]);
+console.log('PASS shared battlefield');
