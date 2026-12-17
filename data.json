@@ -2325,7 +2325,7 @@
           1
         ]
       ],
-      "capacityGB": 5
+      "capacityGB": 6
     },
     {
       "id": "v2-44",
@@ -2417,7 +2417,7 @@
           1
         ]
       ],
-      "capacityGB": 5
+      "capacityGB": 4
     },
     {
       "id": "v2-46",
@@ -2463,7 +2463,7 @@
           1
         ]
       ],
-      "capacityGB": 5
+      "capacityGB": 6
     },
     {
       "id": "v2-47",
@@ -3010,7 +3010,7 @@
           1
         ]
       ],
-      "capacityGB": 5
+      "capacityGB": 6
     },
     {
       "id": "over-shield",
@@ -3102,7 +3102,7 @@
           1
         ]
       ],
-      "capacityGB": 3
+      "capacityGB": 5
     },
     {
       "id": "recall-virus",
@@ -4291,7 +4291,7 @@
           1
         ]
       ],
-      "capacityGB": 3
+      "capacityGB": 4
     },
     {
       "id": "entity-gen",
