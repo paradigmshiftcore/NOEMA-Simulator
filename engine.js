@@ -1,4 +1,4 @@
-export const ops=['damage','shield','resource','consume','cool','heat','energy','draw','heal','overflowBoost','markRecall','markBurst','markTransfer','markExtra','status','settleStatus','subscribe','markStatus','conditional','enemyShield','temporaryBlades','copyCard','createCard','exhaustCard','shareShield','allyDraw','markTrigger','releaseOverflow','spawnEntity','overflowCounter'];
+export const ops=['damage','shield','resource','consume','cool','heat','energy','draw','heal','overflowBoost','markRecall','markBurst','markTransfer','markExtra','status','settleStatus','subscribe','markStatus','conditional','enemyShield','temporaryBlades','copyCard','createCard','exhaustCard','shareShield','allyDraw','markTrigger','releaseOverflow','spawnEntity','overflowCounter','markGroup','markKeep','markSchedule','markRandom','markShieldBurst','statusBurst','resourceRefund','endPlayerTurn','shieldRetain','shieldBreakWatch','allStatus'];
 const clone=structuredClone;
 export const effects=new Map(), patches=new Map();
 export function registerEffect(id,fn){if(effects.has(id))throw Error('Duplicate effect '+id);effects.set(id,fn)}
