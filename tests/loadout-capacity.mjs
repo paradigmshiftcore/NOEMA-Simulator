@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const src=await readFile(new URL('../engine.js',import.meta.url),'utf8');
+const api=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'));
+const d=JSON.parse(await readFile(new URL('../data.json',import.meta.url),'utf8'));
+const mk=id=>{const m=d.mods.find(m=>m.id===id);return api.compile(d.cards.find(c=>c.id===m.card),[{...m,value:1}])};
+const cards=['entity-gen','entity-blade','derive-recall','terminal-burst'].map(mk);
+assert.equal(api.validateLoadout(cards).used,30);
+const over=[...cards,mk('entity-shield')];
+assert.throws(()=>api.validateLoadout(over));
+assert.throws(()=>api.initDeck(api.state(12,0,35,4,1,'REI',100),over));
+assert.throws(()=>api.createTeam([{frame:'REI',cap:12,res:0,cards:over}]));
+assert.equal(api.validateLoadout(over,40).used,36);
+for(const id of ['terminal-burst','burst-virus','entity-burst'])assert.equal(mk(id).cost,2);
+assert.equal(api.validateLoadout(d.cards.filter(c=>c.frame==='REI')).used,0);
+assert.throws(()=>api.validateLoadout([{compiledMods:[{uid:1,capacityGB:2},{uid:1,capacityGB:2}]}]));
