@@ -2904,6 +2904,237 @@
           1
         ]
       ]
+    },
+    {
+      "id": "gen-virus",
+      "name": "感染源",
+      "family": "异常",
+      "frame": "REI",
+      "card": "REI0",
+      "tier": 1,
+      "kind": "recipe",
+      "op": "resource",
+      "description": "生成4个刃元，附加4层病毒",
+      "effects": [
+        {
+          "op": "resource",
+          "n": 4
+        },
+        {
+          "op": "status",
+          "status": "virus",
+          "n": 4
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gen-shield",
+      "name": "结构扫描",
+      "family": "壁垒",
+      "frame": "REI",
+      "card": "REI0",
+      "tier": 1,
+      "kind": "recipe",
+      "op": "resource",
+      "description": "生成4个刃元，附加4层解构",
+      "effects": [
+        {
+          "op": "resource",
+          "n": 4
+        },
+        {
+          "op": "status",
+          "status": "shield",
+          "n": 4
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "over-virus",
+      "name": "感染洪流",
+      "family": "异常",
+      "frame": "REI",
+      "card": "REI5",
+      "tier": 1,
+      "kind": "recipe",
+      "op": "overflowBoost",
+      "description": "本回合每个溢流刃元伤害+20% ATK，命中附加2层病毒",
+      "effects": [
+        {
+          "op": "overflowBoost",
+          "n": 20,
+          "status": "virus",
+          "stacks": 2
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "over-shield",
+      "name": "瓦解洪流",
+      "family": "壁垒",
+      "frame": "REI",
+      "card": "REI5",
+      "tier": 1,
+      "kind": "recipe",
+      "op": "overflowBoost",
+      "description": "本回合每个溢流刃元伤害+20% ATK，命中附加1层解构",
+      "effects": [
+        {
+          "op": "overflowBoost",
+          "n": 20,
+          "status": "shield",
+          "stacks": 1
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "over-sing",
+      "name": "奇点洪流",
+      "family": "原初",
+      "frame": "REI",
+      "card": "REI5",
+      "tier": 1,
+      "kind": "recipe",
+      "op": "overflowBoost",
+      "description": "本回合每个溢流刃元伤害+20% ATK，命中附加1层奇点",
+      "effects": [
+        {
+          "op": "overflowBoost",
+          "n": 20,
+          "status": "sing",
+          "stacks": 1
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
     }
   ],
   "weights": [
