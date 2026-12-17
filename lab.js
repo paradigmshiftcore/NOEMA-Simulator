@@ -1,5 +1,5 @@
-import {compile,state,play,next,initEnemies,selectEnemy,initDeck,playHand,discardHand,createTeam,teamPlay,teamNext,ops,measure as engineMeasure} from './engine.js?v=0617';
-const original=await fetch('./data.json?v=0617').then(r=>r.json());let db=original;try{db=JSON.parse(localStorage.getItem('noema-db-v18'))||original}catch{}
+import {compile,state,play,next,initEnemies,selectEnemy,initDeck,playHand,discardHand,createTeam,teamPlay,teamNext,ops,measure as engineMeasure} from './engine.js?v=0618';
+const original=await fetch('./data.json?v=0618').then(r=>r.json());let db=original;try{db=JSON.parse(localStorage.getItem('noema-db-v18'))||original}catch{}
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const R=['标准','优化','先进','实验','原型','奇点'],RC=['#B5BDC8','#65D58B','#559DFF','#B180FF','#FF9D36','#FF526D'],FC={'递归':'#BCA4FF','超频':'#F29A5C','壁垒':'#81BFFF','循环':'#86DFAD','时序':'#7EE6E3','异常':'#EE85B6','共鸣':'#E6CF8B','原初':'#D6E1EB'},T=['增强','重构','异变'],L={damage:'伤害',shield:'护盾',resource:'生成资源',consume:'消耗资源',cool:'散热',heat:'升温',energy:'返电',draw:'抽牌',heal:'修复',overflowBoost:'溢流单体伤害',markRecall:'印记回收',markBurst:'印记爆发',markTransfer:'印记转移'};
 let team=null;let compare=false,horizon=3;let tab='build',cid=db.cards.find(c=>c.id==='REI1')?.id||db.cards[0].id,builds={},slot=0,rar=4,sel=null,filter=-1,family='全部',owned=false,s=null,source=2,region=0,offers=[],bag=[],uid=0,first=true,initial=12,attack=100,temp=50,energy=4;
