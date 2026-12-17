@@ -57,7 +57,7 @@
       "frame": "REI",
       "name": "万象归一",
       "cost": 2,
-      "heat": 10,
+      "heat": 15,
       "effects": [
         {
           "op": "damage",
@@ -380,6 +380,166 @@
           "n": 20
         }
       ]
+    },
+    {
+      "id": "extra0",
+      "frame": "REI",
+      "name": "递归剑式",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "resource",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "id": "extra1",
+      "frame": "REI",
+      "name": "无限剑域",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "damage",
+          "n": 50,
+          "scale": "resource"
+        }
+      ]
+    },
+    {
+      "id": "extra2",
+      "frame": "AEGIS",
+      "name": "反应装甲",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "shield",
+          "n": 60
+        }
+      ]
+    },
+    {
+      "id": "extra3",
+      "frame": "AEGIS",
+      "name": "守护协议",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "shield",
+          "n": 90
+        }
+      ]
+    },
+    {
+      "id": "extra4",
+      "frame": "NYX",
+      "name": "时序加速",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "energy",
+          "n": 1
+        }
+      ]
+    },
+    {
+      "id": "extra5",
+      "frame": "NYX",
+      "name": "时间回收",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "cool",
+          "n": 15
+        }
+      ]
+    },
+    {
+      "id": "extra6",
+      "frame": "ECHO",
+      "name": "记忆重播",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "damage",
+          "n": 20,
+          "scale": "resource"
+        }
+      ]
+    },
+    {
+      "id": "extra7",
+      "frame": "ECHO",
+      "name": "缓存清理",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "cool",
+          "n": 15
+        }
+      ]
+    },
+    {
+      "id": "extra8",
+      "frame": "IRIS",
+      "name": "感染扩散",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "damage",
+          "n": 30,
+          "scale": "resource"
+        }
+      ]
+    },
+    {
+      "id": "extra9",
+      "frame": "IRIS",
+      "name": "病原增殖",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "resource",
+          "n": 7
+        }
+      ]
+    },
+    {
+      "id": "extra10",
+      "frame": "VERA",
+      "name": "热量转化",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "shield",
+          "n": 40
+        }
+      ]
+    },
+    {
+      "id": "extra11",
+      "frame": "VERA",
+      "name": "热能增幅",
+      "cost": 1,
+      "heat": 10,
+      "effects": [
+        {
+          "op": "damage",
+          "n": 25,
+          "scale": "resource"
+        }
+      ]
     }
   ],
   "mods": [
@@ -392,28 +552,28 @@
       "to": "shield",
       "ranges": [
         [
-          10,
-          20
+          25,
+          40
         ],
         [
-          20,
-          35
+          40,
+          60
         ],
         [
-          35,
-          50
+          60,
+          80
         ],
         [
-          50,
-          65
-        ],
-        [
-          65,
-          85
-        ],
-        [
-          85,
+          80,
           100
+        ],
+        [
+          100,
+          125
+        ],
+        [
+          125,
+          150
         ]
       ]
     },
@@ -689,28 +849,28 @@
       "op": "resource",
       "ranges": [
         [
-          10,
-          20
+          1,
+          1
         ],
         [
-          20,
-          35
+          1,
+          2
         ],
         [
-          35,
-          50
+          2,
+          3
         ],
         [
-          50,
-          65
+          3,
+          4
         ],
         [
-          65,
-          85
+          4,
+          5
         ],
         [
-          85,
-          100
+          5,
+          6
         ]
       ]
     },
@@ -753,6 +913,403 @@
       "family": "递归",
       "kind": "retain",
       "op": "consume",
+      "ranges": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ],
+        [
+          65,
+          85
+        ],
+        [
+          85,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "extra0",
+      "name": "剑阵增幅",
+      "family": "递归",
+      "kind": "multiply",
+      "op": "damage",
+      "ranges": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ],
+        [
+          65,
+          85
+        ],
+        [
+          85,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "extra1",
+      "name": "延迟增幅",
+      "family": "时序",
+      "kind": "multiply",
+      "op": "damage",
+      "ranges": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ],
+        [
+          65,
+          85
+        ],
+        [
+          85,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "extra2",
+      "name": "数量增幅",
+      "family": "原初",
+      "kind": "append",
+      "op": "resource",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "extra3",
+      "name": "快速读取",
+      "family": "原初",
+      "kind": "append",
+      "op": "draw",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "extra4",
+      "name": "数据修复",
+      "family": "原初",
+      "kind": "append",
+      "op": "heal",
+      "ranges": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ],
+        [
+          65,
+          85
+        ],
+        [
+          85,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "extra5",
+      "name": "能源回收",
+      "family": "循环",
+      "kind": "append",
+      "op": "energy",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "extra6",
+      "name": "过载装甲",
+      "family": "超频",
+      "kind": "multiply",
+      "op": "shield",
+      "ranges": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ],
+        [
+          65,
+          85
+        ],
+        [
+          85,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "extra7",
+      "name": "逆向壁垒",
+      "family": "异常",
+      "kind": "replace",
+      "op": "shield",
+      "to": "damage",
+      "ranges": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ],
+        [
+          65,
+          85
+        ],
+        [
+          85,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "extra8",
+      "name": "未来储备",
+      "family": "时序",
+      "kind": "delay",
+      "op": "resource",
+      "ranges": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ],
+        [
+          65,
+          85
+        ],
+        [
+          85,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "extra9",
+      "name": "联动守护",
+      "family": "共鸣",
+      "kind": "append",
+      "op": "shield",
+      "ranges": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ],
+        [
+          65,
+          85
+        ],
+        [
+          85,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "extra10",
+      "name": "不稳定增殖",
+      "family": "异常",
+      "kind": "multiply",
+      "op": "resource",
+      "ranges": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          65
+        ],
+        [
+          65,
+          85
+        ],
+        [
+          85,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "extra11",
+      "name": "基础防护",
+      "family": "原初",
+      "kind": "append",
+      "op": "shield",
       "ranges": [
         [
           10,
