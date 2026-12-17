@@ -4216,7 +4216,7 @@
       "id": "entity-gen",
       "card": "REI0",
       "name": "自主意识",
-      "description": "生成4个，每回合开始生成3个，独核驻程，费用+1Wh",
+      "description": "立即生成4个刃元。创建持续至战斗结束的独核实体，每个玩家回合开始时生成3个刃元。此卡牌费用增加1Wh，同名实体存在时不可重复部署。",
       "effects": [
         {
           "op": "resource",
@@ -4228,13 +4228,13 @@
           "key": "auto-gen",
           "unique": true,
           "event": "turnStart",
-          "turns": 9999,
           "children": [
             {
               "op": "resource",
               "n": 3
             }
-          ]
+          ],
+          "permanent": true
         }
       ],
       "costDelta": 1,
