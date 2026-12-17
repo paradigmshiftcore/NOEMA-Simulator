@@ -4863,6 +4863,211 @@
           1
         ]
       ]
+    },
+    {
+      "id": "aux-break-stack",
+      "name": "递损扩张",
+      "family": "递归",
+      "kind": "aux",
+      "tier": 0,
+      "op": "status",
+      "match": {
+        "status": "break"
+      },
+      "field": "statusCount",
+      "mode": "add",
+      "defaultValue": 1,
+      "description": "每次附加递损额外1层",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "aux-virus-stack",
+      "name": "病毒增殖",
+      "family": "异常",
+      "kind": "aux",
+      "tier": 0,
+      "op": "status",
+      "match": {
+        "status": "virus"
+      },
+      "field": "statusCount",
+      "mode": "add",
+      "defaultValue": 1,
+      "description": "每次附加病毒额外1层",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "aux-sing-threshold",
+      "name": "临界坍缩",
+      "family": "原初",
+      "kind": "aux",
+      "tier": 0,
+      "op": "status",
+      "match": {
+        "status": "sing"
+      },
+      "field": "threshold",
+      "mode": "set",
+      "defaultValue": 12,
+      "description": "奇点阈值降至9层",
+      "ranges": [
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          9
+        ]
+      ]
+    },
+    {
+      "id": "aux-sing-burst",
+      "name": "奇点扩张",
+      "family": "原初",
+      "kind": "aux",
+      "tier": 0,
+      "op": "status",
+      "match": {
+        "status": "sing"
+      },
+      "field": "burst",
+      "mode": "multiply",
+      "defaultValue": 300,
+      "description": "奇点爆炸伤害提升50%",
+      "ranges": [
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ]
+      ]
+    },
+    {
+      "id": "aux-virus-cache",
+      "name": "状态缓存",
+      "family": "时序",
+      "kind": "aux",
+      "tier": 0,
+      "op": "status",
+      "match": {
+        "status": "virus"
+      },
+      "field": "skipDecay",
+      "mode": "add",
+      "defaultValue": 0,
+      "description": "自身施加病毒首次衰减跳过",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
     }
   ],
   "weights": [
