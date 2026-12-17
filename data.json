@@ -4706,7 +4706,7 @@
           1
         ]
       ],
-      "capacityGB": 4
+      "capacityGB": 5
     },
     {
       "id": "aux-delay",
@@ -5044,7 +5044,7 @@
           1
         ]
       ],
-      "capacityGB": 2
+      "capacityGB": 3
     },
     {
       "id": "aux-sing-threshold",
@@ -5128,7 +5128,7 @@
           50
         ]
       ],
-      "capacityGB": 2
+      "capacityGB": 3
     },
     {
       "id": "aux-virus-cache",
@@ -5170,7 +5170,7 @@
           1
         ]
       ],
-      "capacityGB": 4
+      "capacityGB": 5
     },
     {
       "id": "aux-deep-shield",
@@ -5293,7 +5293,7 @@
           45
         ]
       ],
-      "capacityGB": 2
+      "capacityGB": 3
     },
     {
       "id": "aux-entity-boost",
@@ -5335,7 +5335,7 @@
           40
         ]
       ],
-      "capacityGB": 2
+      "capacityGB": 3
     },
     {
       "id": "aux-counter-boost",
@@ -5467,7 +5467,7 @@
           35
         ]
       ],
-      "capacityGB": 3
+      "capacityGB": 4
     },
     {
       "id": "aux-exhaust-draw",
@@ -5504,7 +5504,7 @@
           2
         ]
       ],
-      "capacityGB": 2
+      "capacityGB": 3
     },
     {
       "id": "aux-repeat-boost",
@@ -5589,7 +5589,7 @@
           2.5
         ]
       ],
-      "capacityGB": 2
+      "capacityGB": 3
     },
     {
       "id": "aux-heat-double",
