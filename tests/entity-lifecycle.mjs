@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const src=await readFile(new URL('../engine.js',import.meta.url),'utf8');
+const {state,compile,play,next,execute}=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'));
+const db=JSON.parse(await readFile(new URL('../data.json',import.meta.url),'utf8'));
+const make=(res=12)=>{let s=state(12,res,35,4,1,'REI',100);s.enemy.shield=0;return s};
+const card=id=>{let m=db.mods.find(x=>x.id===id);return compile(db.cards.find(c=>c.id===m.card),[{...m,value:1}])};
+let t=make(4);play(t,card('entity-blade'));execute(t,[{op:'resource',n:10}]);assert.equal(t.entities[0].count,12);assert.equal(t.res,2);for(let k=0;k<3;k++)next(t);assert.equal(t.entities.length,0);assert.equal(t.damage,1008);
+let u=make(0);play(u,card('entity-gen'));let before=JSON.stringify(u);assert.throws(()=>play(u,card('entity-gen')),/Unique entity/);assert.equal(JSON.stringify(u),before);next(u);assert.equal(u.res,7);assert.equal(u.entities[0].permanent,true);
+let v=make();play(v,card('entity-shield'));for(let k=0;k<3;k++){next(v);assert.equal(v.shield,300)}assert.equal(v.entities.length,0);next(v);assert.equal(v.shield,0);
+let w=make();for(let k=0;k<8;k++)execute(w,[{op:'spawnEntity',n:1,children:[]}]);assert.equal(new Set(w.entities.map(x=>x.id)).size,8);assert.throws(()=>execute(w,[{op:'spawnEntity',n:1,children:[]}]),/Entity limit/);
+console.log('PASS: entity lifecycle, injection, uniqueness, capacity');
