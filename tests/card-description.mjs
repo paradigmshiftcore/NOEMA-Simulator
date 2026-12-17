@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const src=await readFile(new URL('../engine.js',import.meta.url),'utf8');
+const {compile}=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'));
+const db=JSON.parse(await readFile(new URL('../data.json',import.meta.url),'utf8'));
+const val=m=>({...m,value:m.ranges[0][0]});
+for(const c of db.cards.filter(c=>c.frame==='REI'))assert.ok(!compile(c,[]).description.includes('未支持'));
+for(const m of db.mods.filter(m=>m.kind==='recipe'&&m.frame==='REI'))assert.ok(!compile(db.cards.find(c=>c.id===m.card),[val(m)]).description.includes('未支持'),m.id);
+const m=db.mods.find(m=>m.id==='status-virus'),c=db.cards.find(c=>c.id===m.card);
+const out=compile(c,[m,...['aux-virus-stack','aux-virus-rate'].map(id=>db.mods.find(m=>m.id===id))].map(val)).description;
+for(const str of ['3层病毒','20%','清零'])assert.ok(out.includes(str));
+console.log('PASS generated description coverage');
