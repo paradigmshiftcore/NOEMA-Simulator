@@ -1919,12 +1919,13 @@
       "tier": 1,
       "kind": "recipe",
       "op": "markExtra",
-      "description": "移除全部印记生成等量刃元，每3层额外1个",
+      "description": "移除全部印记生成等量刃元，每3层额外1个，单次额外生成最多6个刃元",
       "effects": [
         {
           "op": "markExtra",
           "n": 3,
-          "mode": "resource"
+          "mode": "resource",
+          "maxGenerated": 6
         },
         {
           "op": "markRecall",
@@ -6334,12 +6335,13 @@
       "kind": "recipe",
       "tier": 1,
       "op": "markSchedule",
-      "description": "移除目标全部刃元印记，生成与移除层数相同数量的刃元，下回合再生成等量",
+      "description": "移除目标全部刃元印记，生成与移除层数相同数量的刃元，下回合再生成等量，单次额外生成最多12个刃元",
       "effects": [
         {
           "op": "markSchedule",
           "n": 1,
-          "to": "resource"
+          "to": "resource",
+          "maxGenerated": 12
         },
         {
           "op": "markRecall",
