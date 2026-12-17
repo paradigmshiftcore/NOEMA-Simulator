@@ -5068,6 +5068,332 @@
           1
         ]
       ]
+    },
+    {
+      "id": "aux-deep-shield",
+      "name": "深层解构",
+      "family": "壁垒",
+      "kind": "aux",
+      "tier": 0,
+      "op": "status",
+      "description": "自身解构每层护盾增伤7%",
+      "match": {
+        "status": "shield"
+      },
+      "field": "potency",
+      "mode": "set",
+      "ranges": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ]
+      ]
+    },
+    {
+      "id": "aux-leech-boost",
+      "name": "汲取强化",
+      "family": "循环",
+      "kind": "aux",
+      "tier": 0,
+      "op": "status",
+      "description": "自身汲取治疗比例提升至15%",
+      "match": {
+        "status": "leech"
+      },
+      "field": "potency",
+      "mode": "set",
+      "ranges": [
+        [
+          15,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          15,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "aux-beacon-boost",
+      "name": "信号强化",
+      "family": "共鸣",
+      "kind": "aux",
+      "tier": 0,
+      "op": "status",
+      "description": "自身信标增伤提升至45%",
+      "match": {
+        "status": "team"
+      },
+      "field": "potency",
+      "mode": "set",
+      "ranges": [
+        [
+          45,
+          45
+        ],
+        [
+          45,
+          45
+        ],
+        [
+          45,
+          45
+        ],
+        [
+          45,
+          45
+        ],
+        [
+          45,
+          45
+        ],
+        [
+          45,
+          45
+        ]
+      ]
+    },
+    {
+      "id": "aux-entity-boost",
+      "name": "实体强化",
+      "family": "原初",
+      "kind": "aux",
+      "tier": 0,
+      "op": "status",
+      "description": "持续实体伤害及护盾提升40%",
+      "patchTree": true,
+      "rootOp": "spawnEntity",
+      "ops": [
+        "damage",
+        "shield"
+      ],
+      "ranges": [
+        [
+          40,
+          40
+        ],
+        [
+          40,
+          40
+        ],
+        [
+          40,
+          40
+        ],
+        [
+          40,
+          40
+        ],
+        [
+          40,
+          40
+        ],
+        [
+          40,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "aux-counter-boost",
+      "name": "反制增幅",
+      "family": "壁垒",
+      "kind": "aux",
+      "tier": 0,
+      "op": "status",
+      "description": "完全格挡触发的临时刃元伤害提升50%",
+      "match": {
+        "op": "temporaryBlades"
+      },
+      "field": "rate",
+      "mode": "multiply",
+      "defaultValue": 35,
+      "ranges": [
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ]
+      ],
+      "patchTree": true,
+      "rootOp": "subscribe",
+      "event": "fullBlock",
+      "ops": [
+        "temporaryBlades"
+      ],
+      "rateField": true
+    },
+    {
+      "id": "aux-mirror-boost",
+      "name": "镜像增幅",
+      "family": "递归",
+      "kind": "aux",
+      "tier": 0,
+      "op": "status",
+      "description": "临时复写副本基础效果提升50%",
+      "match": {
+        "op": "copyCard"
+      },
+      "field": "copyBoost",
+      "mode": "add",
+      "ranges": [
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ]
+      ]
+    },
+    {
+      "id": "aux-pressure",
+      "name": "高压增幅",
+      "family": "超频",
+      "kind": "aux",
+      "tier": 0,
+      "op": "status",
+      "description": "伤害提升35%，额外升温5°C",
+      "patchTree": true,
+      "rootOp": "damage",
+      "ops": [
+        "damage"
+      ],
+      "heatExtra": 5,
+      "ranges": [
+        [
+          35,
+          35
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          35,
+          35
+        ]
+      ]
+    },
+    {
+      "id": "aux-exhaust-draw",
+      "name": "崩解反馈",
+      "family": "异常",
+      "kind": "aux",
+      "tier": 0,
+      "op": "status",
+      "description": "注销后抽2张牌",
+      "exhaustDraw": true,
+      "ranges": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
     }
   ],
   "weights": [
