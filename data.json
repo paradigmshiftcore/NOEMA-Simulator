@@ -3829,6 +3829,478 @@
           1
         ]
       ]
+    },
+    {
+      "id": "twin-gen",
+      "card": "REI0",
+      "name": "双生意识",
+      "description": "生成4刃元，队友首次主动攻击再生成5个",
+      "effects": [
+        {
+          "op": "resource",
+          "n": 4
+        },
+        {
+          "op": "subscribe",
+          "n": 1,
+          "event": "allyAttack",
+          "children": [
+            {
+              "op": "resource",
+              "n": 5
+            }
+          ]
+        }
+      ],
+      "family": "共鸣",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "resource",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "beacon-gen",
+      "card": "REI0",
+      "name": "信号入侵",
+      "description": "生成4刃元，附加4信标",
+      "effects": [
+        {
+          "op": "resource",
+          "n": 4
+        },
+        {
+          "op": "status",
+          "n": 4,
+          "status": "team"
+        }
+      ],
+      "family": "共鸣",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "resource",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "twin-blade",
+      "card": "REI1",
+      "name": "双生刃灵",
+      "description": "正常释放，队友首次攻击投射等量临时刃，每刃20% ATK",
+      "effects": [
+        {
+          "op": "damage",
+          "n": 35,
+          "scale": "resource"
+        },
+        {
+          "op": "consume",
+          "n": 0
+        },
+        {
+          "op": "subscribe",
+          "n": 1,
+          "event": "allyAttack",
+          "children": [
+            {
+              "op": "temporaryBlades",
+              "n": 1,
+              "fromSnapshot": true,
+              "rate": 20
+            }
+          ]
+        }
+      ],
+      "family": "共鸣",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "damage",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "beacon-hit",
+      "card": "REI1",
+      "name": "意识标定",
+      "description": "每刃35% ATK，附加1信标",
+      "effects": [
+        {
+          "op": "damage",
+          "n": 35,
+          "scale": "resource",
+          "status": "team",
+          "stacks": 1
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ],
+      "family": "共鸣",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "damage",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ally-draw",
+      "card": "REI2",
+      "name": "共享回路",
+      "description": "每回收4层印记，队友抽1张",
+      "effects": [
+        {
+          "op": "allyDraw",
+          "n": 4
+        },
+        {
+          "op": "markRecall",
+          "n": 1
+        }
+      ],
+      "family": "共鸣",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "allyDraw",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ally-burst",
+      "card": "REI3",
+      "name": "共鸣引爆",
+      "description": "正常坍缩，本回合队友攻击消耗1印记造成80% ATK，最多6次",
+      "effects": [
+        {
+          "op": "markBurst",
+          "n": 50
+        },
+        {
+          "op": "subscribe",
+          "n": 6,
+          "event": "allyAttack",
+          "condition": {
+            "op": "gte",
+            "a": {
+              "var": "marks"
+            },
+            "b": 1
+          },
+          "children": [
+            {
+              "op": "markTrigger",
+              "n": 80
+            }
+          ]
+        }
+      ],
+      "family": "共鸣",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "markBurst",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ally-shield",
+      "card": "REI4",
+      "name": "共享屏障",
+      "description": "正常护盾，其他队友获得50%护盾",
+      "effects": [
+        {
+          "op": "shield",
+          "n": 40,
+          "scale": "resource"
+        },
+        {
+          "op": "consume",
+          "n": 0
+        },
+        {
+          "op": "shareShield",
+          "n": 50
+        }
+      ],
+      "family": "共鸣",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "shield",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ally-over",
+      "card": "REI5",
+      "name": "协同投射",
+      "description": "正常增幅，队友攻击提前释放2溢流且翻倍",
+      "effects": [
+        {
+          "op": "overflowBoost",
+          "n": 20
+        },
+        {
+          "op": "subscribe",
+          "n": 100,
+          "event": "allyAttack",
+          "children": [
+            {
+              "op": "releaseOverflow",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "family": "共鸣",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "overflowBoost",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "beacon-over",
+      "card": "REI5",
+      "name": "共鸣洪流",
+      "description": "正常增幅，每溢流命中附加1信标",
+      "effects": [
+        {
+          "op": "overflowBoost",
+          "n": 20,
+          "status": "team",
+          "stacks": 1
+        }
+      ],
+      "family": "共鸣",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "overflowBoost",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
     }
   ],
   "weights": [
