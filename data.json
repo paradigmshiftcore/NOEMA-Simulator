@@ -5394,6 +5394,253 @@
           2
         ]
       ]
+    },
+    {
+      "id": "aux-repeat-boost",
+      "name": "递演增幅",
+      "family": "递归",
+      "kind": "aux",
+      "tier": 0,
+      "op": "status",
+      "description": "额外攻击伤害提升40%",
+      "match": {
+        "op": "damage",
+        "extra": true
+      },
+      "field": "n",
+      "mode": "multiply",
+      "ranges": [
+        [
+          40,
+          40
+        ],
+        [
+          40,
+          40
+        ],
+        [
+          40,
+          40
+        ],
+        [
+          40,
+          40
+        ],
+        [
+          40,
+          40
+        ],
+        [
+          40,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "aux-critical-boost",
+      "name": "临界扩张",
+      "family": "超频",
+      "kind": "aux",
+      "tier": 0,
+      "op": "status",
+      "description": "高温溢流额外倍率提升50%（2倍变为2.5倍）",
+      "match": {
+        "op": "overflowBoost",
+        "mode": "hot"
+      },
+      "field": "hotMultiplier",
+      "mode": "set",
+      "defaultValue": 2,
+      "ranges": [
+        [
+          2.5,
+          2.5
+        ],
+        [
+          2.5,
+          2.5
+        ],
+        [
+          2.5,
+          2.5
+        ],
+        [
+          2.5,
+          2.5
+        ],
+        [
+          2.5,
+          2.5
+        ],
+        [
+          2.5,
+          2.5
+        ]
+      ]
+    },
+    {
+      "id": "aux-heat-double",
+      "name": "双重侵蚀",
+      "family": "超频",
+      "kind": "aux",
+      "tier": 0,
+      "op": "status",
+      "description": "附加热蚀时50%概率额外附加1层",
+      "match": {
+        "status": "heat"
+      },
+      "field": "extraChance",
+      "mode": "set",
+      "ranges": [
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ]
+      ]
+    },
+    {
+      "id": "aux-pierce",
+      "name": "防御贯穿",
+      "family": "壁垒",
+      "kind": "aux",
+      "tier": 0,
+      "op": "status",
+      "description": "对已有解构的敌人20%直接伤害绕过护盾",
+      "match": {
+        "op": "damage"
+      },
+      "field": "pierce",
+      "mode": "set",
+      "ranges": [
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          20
+        ]
+      ]
+    },
+    {
+      "id": "aux-early-delay",
+      "name": "提前结算",
+      "family": "时序",
+      "kind": "aux",
+      "tier": 0,
+      "op": "status",
+      "description": "潜损伤害立即结算50%，剩余部分正常结算",
+      "match": {
+        "status": "delay"
+      },
+      "field": "early",
+      "mode": "set",
+      "ranges": [
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ]
+      ]
+    },
+    {
+      "id": "aux-ally-boost",
+      "name": "协同增幅",
+      "family": "共鸣",
+      "kind": "aux",
+      "tier": 0,
+      "op": "status",
+      "description": "队友攻击触发的数值效果提升50%",
+      "patchTree": true,
+      "rootOp": "subscribe",
+      "event": "allyAttack",
+      "ops": [
+        "resource",
+        "damage",
+        "shield",
+        "markTrigger"
+      ],
+      "ranges": [
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          50,
+          50
+        ]
+      ]
     }
   ],
   "weights": [
