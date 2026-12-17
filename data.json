@@ -50,7 +50,8 @@
           "op": "resource",
           "n": 4
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "REI1",
@@ -68,7 +69,8 @@
           "op": "consume",
           "n": 0
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "REI2",
@@ -81,7 +83,8 @@
           "op": "markRecall",
           "n": 1
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "REI3",
@@ -94,7 +97,8 @@
           "op": "markBurst",
           "n": 50
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "REI4",
@@ -112,7 +116,8 @@
           "op": "consume",
           "n": 0
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "REI5",
@@ -125,7 +130,8 @@
           "op": "overflowBoost",
           "n": 20
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "AEGIS0",
@@ -138,7 +144,8 @@
           "op": "resource",
           "n": 3
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "AEGIS1",
@@ -156,7 +163,8 @@
           "op": "consume",
           "n": 0
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "AEGIS2",
@@ -169,7 +177,8 @@
           "op": "shield",
           "n": 90
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "AEGIS3",
@@ -182,7 +191,8 @@
           "op": "cool",
           "n": 20
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "NYX0",
@@ -195,7 +205,8 @@
           "op": "resource",
           "n": 3
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "NYX1",
@@ -213,7 +224,8 @@
           "op": "consume",
           "n": 0
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "NYX2",
@@ -226,7 +238,8 @@
           "op": "shield",
           "n": 90
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "NYX3",
@@ -239,7 +252,8 @@
           "op": "cool",
           "n": 20
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "ECHO0",
@@ -252,7 +266,8 @@
           "op": "resource",
           "n": 3
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "ECHO1",
@@ -270,7 +285,8 @@
           "op": "consume",
           "n": 0
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "ECHO2",
@@ -283,7 +299,8 @@
           "op": "shield",
           "n": 90
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "ECHO3",
@@ -296,7 +313,8 @@
           "op": "cool",
           "n": 20
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "IRIS0",
@@ -309,7 +327,8 @@
           "op": "resource",
           "n": 3
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "IRIS1",
@@ -327,7 +346,8 @@
           "op": "consume",
           "n": 0
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "IRIS2",
@@ -340,7 +360,8 @@
           "op": "shield",
           "n": 90
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "IRIS3",
@@ -353,7 +374,8 @@
           "op": "cool",
           "n": 20
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "VERA0",
@@ -366,7 +388,8 @@
           "op": "resource",
           "n": 3
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "VERA1",
@@ -384,7 +407,8 @@
           "op": "consume",
           "n": 0
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "VERA2",
@@ -397,7 +421,8 @@
           "op": "shield",
           "n": 90
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "VERA3",
@@ -410,7 +435,8 @@
           "op": "cool",
           "n": 20
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "extra2",
@@ -423,7 +449,8 @@
           "op": "shield",
           "n": 60
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "extra3",
@@ -436,7 +463,8 @@
           "op": "shield",
           "n": 90
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "extra4",
@@ -449,7 +477,8 @@
           "op": "energy",
           "n": 1
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "extra5",
@@ -462,7 +491,8 @@
           "op": "cool",
           "n": 15
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "extra6",
@@ -476,7 +506,8 @@
           "n": 20,
           "scale": "resource"
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "extra7",
@@ -489,7 +520,8 @@
           "op": "cool",
           "n": 15
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "extra8",
@@ -503,7 +535,8 @@
           "n": 30,
           "scale": "resource"
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "extra9",
@@ -516,7 +549,8 @@
           "op": "resource",
           "n": 7
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "extra10",
@@ -529,7 +563,8 @@
           "op": "shield",
           "n": 40
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     },
     {
       "id": "extra11",
@@ -543,7 +578,8 @@
           "n": 25,
           "scale": "resource"
         }
-      ]
+      ],
+      "baseCapacityGB": 1
     }
   ],
   "mods": [
