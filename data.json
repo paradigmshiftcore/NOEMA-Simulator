@@ -3328,6 +3328,240 @@
           1
         ]
       ]
+    },
+    {
+      "id": "block-feedback",
+      "card": "REI0",
+      "name": "防御反馈",
+      "family": "壁垒",
+      "description": "生成4刃元，本回合首次完全格挡再生成5个",
+      "effects": [
+        {
+          "op": "resource",
+          "n": 4
+        },
+        {
+          "op": "subscribe",
+          "n": 1,
+          "event": "fullBlock",
+          "children": [
+            {
+              "op": "resource",
+              "n": 5
+            }
+          ]
+        }
+      ],
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "resource",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "block-blades",
+      "card": "REI4",
+      "name": "御刃领域",
+      "family": "壁垒",
+      "description": "正常护盾，本回合完全格挡投射3临时刃，每刃35% ATK，最多3次",
+      "effects": [
+        {
+          "op": "shield",
+          "n": 40,
+          "scale": "resource"
+        },
+        {
+          "op": "consume",
+          "n": 0
+        },
+        {
+          "op": "subscribe",
+          "n": 3,
+          "event": "fullBlock",
+          "children": [
+            {
+              "op": "temporaryBlades",
+              "n": 3,
+              "rate": 35
+            }
+          ]
+        }
+      ],
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "shield",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "block-virus",
+      "card": "REI4",
+      "name": "逆向感染",
+      "family": "异常",
+      "description": "正常护盾，本回合每次被攻击附加攻击者3病毒",
+      "effects": [
+        {
+          "op": "shield",
+          "n": 40,
+          "scale": "resource"
+        },
+        {
+          "op": "consume",
+          "n": 0
+        },
+        {
+          "op": "subscribe",
+          "n": 100,
+          "event": "enemyAttack",
+          "children": [
+            {
+              "op": "status",
+              "n": 3,
+              "status": "virus"
+            }
+          ]
+        }
+      ],
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "shield",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "block-slow",
+      "card": "REI4",
+      "name": "因果屏障",
+      "family": "时序",
+      "description": "正常护盾，本回合攻击者结算后获得3迟滞",
+      "effects": [
+        {
+          "op": "shield",
+          "n": 40,
+          "scale": "resource"
+        },
+        {
+          "op": "consume",
+          "n": 0
+        },
+        {
+          "op": "subscribe",
+          "n": 100,
+          "event": "enemyAttack",
+          "children": [
+            {
+              "op": "status",
+              "n": 3,
+              "status": "slow"
+            }
+          ]
+        }
+      ],
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "shield",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
     }
   ],
   "weights": [
