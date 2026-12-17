@@ -5721,6 +5721,683 @@
           1
         ]
       ]
+    },
+    {
+      "id": "mirror-hit",
+      "card": "REI1",
+      "name": "镜像投射",
+      "family": "递归",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "damage",
+      "description": "每刃35%，等量镜像20%不附印记",
+      "effects": [
+        {
+          "op": "damage",
+          "n": 35,
+          "scale": "resource"
+        },
+        {
+          "op": "damage",
+          "n": 20,
+          "scale": "resource",
+          "noMark": true
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "chain-burst",
+      "card": "REI3",
+      "name": "连锁坍缩",
+      "family": "递归",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "markGroup",
+      "description": "每层50%，每3层额外50%",
+      "effects": [
+        {
+          "op": "markGroup",
+          "n": 50,
+          "group": 3
+        },
+        {
+          "op": "markBurst",
+          "n": 50
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "phase-burst",
+      "card": "REI3",
+      "name": "相位崩解",
+      "family": "壁垒",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "markShieldBurst",
+      "description": "正常坍缩，获得实际伤害50%护盾",
+      "effects": [
+        {
+          "op": "markShieldBurst",
+          "n": 50,
+          "shieldRatio": 50
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "retain-shield",
+      "card": "REI4",
+      "name": "防御固化",
+      "family": "壁垒",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "shield",
+      "description": "正常护盾，回合末不消失",
+      "effects": [
+        {
+          "op": "shield",
+          "n": 40,
+          "scale": "resource"
+        },
+        {
+          "op": "consume",
+          "n": 0
+        },
+        {
+          "op": "shieldRetain",
+          "n": 1
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "break-watch",
+      "card": "REI4",
+      "name": "破碎协议",
+      "family": "异常",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "shield",
+      "description": "正常护盾，完全击破时对攻击者造成初始护盾100%伤害",
+      "effects": [
+        {
+          "op": "shield",
+          "n": 40,
+          "scale": "resource"
+        },
+        {
+          "op": "shieldBreakWatch",
+          "n": 40
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "heat-burst",
+      "card": "REI3",
+      "name": "热能引爆",
+      "family": "超频",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "markBurst",
+      "description": "正常坍缩，消耗全部热蚀，每层额外40%",
+      "effects": [
+        {
+          "op": "markBurst",
+          "n": 50
+        },
+        {
+          "op": "statusBurst",
+          "n": 40,
+          "status": "heat"
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "shield-burst",
+      "card": "REI3",
+      "name": "结构崩坏",
+      "family": "壁垒",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "markShieldBurst",
+      "description": "正常坍缩，护盾伤害+100%",
+      "effects": [
+        {
+          "op": "markShieldBurst",
+          "n": 50,
+          "shieldMultiplier": 2
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "all-unstable",
+      "card": "REI4",
+      "name": "防御干涉",
+      "family": "壁垒",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "shield",
+      "description": "正常护盾，每3刃对全体附加1失稳",
+      "effects": [
+        {
+          "op": "shield",
+          "n": 40,
+          "scale": "resource"
+        },
+        {
+          "op": "allStatus",
+          "n": 3,
+          "status": "unstable"
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "random-burst",
+      "card": "REI3",
+      "name": "意识殉爆",
+      "family": "异常",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "markRandom",
+      "description": "每层50%，50%概率追加50%",
+      "effects": [
+        {
+          "op": "markRandom",
+          "n": 50
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "double-recall",
+      "card": "REI2",
+      "name": "双时回收",
+      "family": "时序",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "markSchedule",
+      "description": "正常回收，下回合再生成等量",
+      "effects": [
+        {
+          "op": "markSchedule",
+          "n": 1,
+          "to": "resource"
+        },
+        {
+          "op": "markRecall",
+          "n": 1
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "terminal-burst",
+      "card": "REI3",
+      "name": "终极指令",
+      "family": "超频",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "markBurst",
+      "description": "每层200%，立即结束玩家回合",
+      "effects": [
+        {
+          "op": "markBurst",
+          "n": 200
+        },
+        {
+          "op": "endPlayerTurn",
+          "n": 1
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "delay-burst",
+      "card": "REI3",
+      "name": "潜伏坍缩",
+      "family": "时序",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "markSchedule",
+      "description": "消耗印记，下回合每层110%",
+      "effects": [
+        {
+          "op": "markSchedule",
+          "n": 110,
+          "to": "damage",
+          "consume": true
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "keep-recall",
+      "card": "REI2",
+      "name": "意识剥离",
+      "family": "异常",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "markKeep",
+      "description": "不移除印记，生成等量刃元，注销",
+      "effects": [
+        {
+          "op": "markKeep",
+          "n": 1
+        },
+        {
+          "op": "exhaustCard",
+          "n": 1
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "refund-shield",
+      "card": "REI4",
+      "name": "能量回收",
+      "family": "循环",
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "shield",
+      "description": "正常护盾，每6刃返1Wh，不超过费用",
+      "effects": [
+        {
+          "op": "shield",
+          "n": 40,
+          "scale": "resource"
+        },
+        {
+          "op": "resourceRefund",
+          "n": 6
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ],
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
     }
   ],
   "weights": [
