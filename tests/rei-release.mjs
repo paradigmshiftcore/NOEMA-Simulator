@@ -1,0 +1,8 @@
+import {readFile} from 'node:fs/promises';
+const src=await readFile(new URL('../engine.js',import.meta.url),'utf8');
+const api=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'));
+const d=JSON.parse(await readFile(new URL('../data.json',import.meta.url),'utf8'));
+const expected=[["v2-28",720,12,0],["v2-29",780,12,0,0,65],["v2-30",0,0,0,720],["v2-31",420,12,6],["v2-32",0,0,0,0,50,null,960],["v2-33",735,12,0],["status-break",453,12,0,0,50,["break",2]],["status-heat",461,12,0,0,50,["heat",12]],["status-shield",420,12,0,0,50,["shield",12]],["status-leech",420,12,0,0,50,["leech",1]],["status-delay",420,12,0,0,50,["delay",12],900],["status-virus",420,12,0,0,50,["virus",24],780],["status-sing",720,12,0,0,50,["sing",0]],["twin-blade",420,12,0,0,50,null,660],["beacon-hit",420,12,0,0,50,["team",12]],["entity-blade",0,0,0,0,50,null,336],["mirror-hit",660,12,0]];
+const run=(api,d,expected)=>{for(let [id,damage,marks,res,shield=0,heat=50,status,after] of expected){let x=api.state(12,12,35,4,1,"REI",100);x.enemy.shield=0;let m=d.mods.find(m=>m.id===id);api.play(x,api.compile(d.cards.find(c=>c.id==="REI1"),[{...m,value:1}]));if(x.damage!==damage||x.marks!==marks||x.res!==res||x.shield!==shield||x.heat!==heat||x.energy!==2||(status&&x.enemy.status[status[0]]!==status[1]))throw Error(id+" immediate");if(after!==undefined){if(id==="twin-blade"){api.signal(x,"allyAttack");api.signal(x,"allyAttack")}else api.next(x);if(x.damage!==after)throw Error(id+" delayed");if(id==="status-virus"&&x.enemy.status.virus!==0)throw Error("virus clear");if(id==="entity-blade"){api.next(x);api.next(x);if(x.damage!==1008||x.entities.length)throw Error("entity expiry")}}}};
+run(api,d,expected);
+console.log('PASS 17 release MOD cases');
