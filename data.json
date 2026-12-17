@@ -2172,7 +2172,7 @@
           1
         ]
       ],
-      "capacityGB": 3
+      "capacityGB": 4
     },
     {
       "id": "v2-41",
@@ -2233,7 +2233,7 @@
           1
         ]
       ],
-      "capacityGB": 3
+      "capacityGB": 4
     },
     {
       "id": "v2-42",
@@ -3416,7 +3416,7 @@
           1
         ]
       ],
-      "capacityGB": 3
+      "capacityGB": 4
     },
     {
       "id": "block-virus",
@@ -4190,7 +4190,7 @@
           1
         ]
       ],
-      "capacityGB": 3
+      "capacityGB": 4
     },
     {
       "id": "ally-over",
@@ -6041,7 +6041,7 @@
           1
         ]
       ],
-      "capacityGB": 3
+      "capacityGB": 4
     },
     {
       "id": "break-watch",
@@ -6094,7 +6094,7 @@
           1
         ]
       ],
-      "capacityGB": 3
+      "capacityGB": 4
     },
     {
       "id": "heat-burst",
@@ -6531,7 +6531,7 @@
           1
         ]
       ],
-      "capacityGB": 3
+      "capacityGB": 4
     }
   ],
   "weights": [
