@@ -3562,6 +3562,273 @@
           1
         ]
       ]
+    },
+    {
+      "id": "copy-gen",
+      "card": "REI0",
+      "name": "意识复写",
+      "family": "递归",
+      "description": "生成4刃元，生成自身临时副本，副本无复写",
+      "effects": [
+        {
+          "op": "resource",
+          "n": 4
+        },
+        {
+          "op": "copyCard",
+          "n": 1
+        }
+      ],
+      "onDiscard": false,
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "resource",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "exhaust-gen",
+      "card": "REI0",
+      "name": "终末生成",
+      "family": "超频",
+      "description": "生成18刃元，注销",
+      "effects": [
+        {
+          "op": "resource",
+          "n": 18
+        },
+        {
+          "op": "exhaustCard",
+          "n": 1
+        }
+      ],
+      "onDiscard": false,
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "resource",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "discard-gen",
+      "card": "REI0",
+      "name": "意识脱载",
+      "family": "异常",
+      "description": "生成4刃元，主动弃置也执行",
+      "effects": [
+        {
+          "op": "resource",
+          "n": 4
+        }
+      ],
+      "onDiscard": true,
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "resource",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "derive-recall",
+      "card": "REI2",
+      "name": "指令重生",
+      "family": "原初",
+      "description": "正常回收，生成0Wh临时万象归一，每刃20% ATK",
+      "effects": [
+        {
+          "op": "markRecall",
+          "n": 1
+        },
+        {
+          "op": "createCard",
+          "n": 1,
+          "card": {
+            "id": "REI1-temp",
+            "frame": "REI",
+            "name": "临时万象归一",
+            "cost": 0,
+            "heat": 15,
+            "effects": [
+              {
+                "op": "damage",
+                "n": 20,
+                "scale": "resource"
+              },
+              {
+                "op": "consume",
+                "n": 0
+              }
+            ]
+          }
+        }
+      ],
+      "onDiscard": false,
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "markRecall",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "copy-shield",
+      "card": "REI4",
+      "name": "屏障复写",
+      "family": "递归",
+      "description": "正常护盾，生成临时防御指令，提供本次基础护盾40%",
+      "effects": [
+        {
+          "op": "shield",
+          "n": 40,
+          "scale": "resource"
+        },
+        {
+          "op": "consume",
+          "n": 0
+        },
+        {
+          "op": "createCard",
+          "n": 1,
+          "snapshotShield": 40,
+          "card": {
+            "id": "REI4-temp",
+            "frame": "REI",
+            "name": "临时防御指令",
+            "cost": 1,
+            "heat": 10
+          }
+        }
+      ],
+      "onDiscard": false,
+      "frame": "REI",
+      "kind": "recipe",
+      "tier": 1,
+      "op": "shield",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
     }
   ],
   "weights": [
