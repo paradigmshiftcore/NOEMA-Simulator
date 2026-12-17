@@ -1389,7 +1389,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "resource",
-      "description": "生成12个刃元，额外升温20°C",
+      "description": "生成12个，额外升温20°C",
       "effects": [
         {
           "op": "resource",
@@ -1433,7 +1433,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "resource",
-      "description": "生成4个刃元，无刃元时额外生成6个",
+      "description": "生成4个，无刃元则10个",
       "effects": [
         {
           "op": "resource",
@@ -1478,7 +1478,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "resource",
-      "description": "生成4个刃元，下回合额外生成6个",
+      "description": "生成4个，下回合生成6个",
       "effects": [
         {
           "op": "resource",
@@ -1532,7 +1532,7 @@
       "tier": 2,
       "kind": "recipe",
       "op": "damage",
-      "description": "每个刃元造成35%攻击力伤害，追加25%攻击力伤害，不额外附加印记",
+      "description": "消耗自身全部刃元。每个刃元35% 攻击力，追加25%不附印记",
       "effects": [
         {
           "op": "damage",
@@ -1588,7 +1588,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "damage",
-      "description": "每个刃元造成65%攻击力伤害，额外升温15°C",
+      "description": "消耗自身全部刃元。每个刃元造成相当于自身攻击力65%的伤害，额外升温15°C",
       "effects": [
         {
           "op": "damage",
@@ -1638,7 +1638,7 @@
       "tier": 2,
       "kind": "recipe",
       "op": "shield",
-      "description": "消耗全部刃元，每个提供60%攻击力护盾",
+      "description": "消耗全部刃元，每个60%护盾",
       "effects": [
         {
           "op": "shield",
@@ -1687,7 +1687,7 @@
       "tier": 2,
       "kind": "recipe",
       "op": "damage",
-      "description": "每个刃元造成35%攻击力伤害，保留一半刃元",
+      "description": "消耗自身全部刃元。每个刃元造成相当于自身攻击力35%的伤害，回收一半向下取整",
       "effects": [
         {
           "op": "damage",
@@ -1738,7 +1738,7 @@
       "tier": 2,
       "kind": "recipe",
       "op": "delay",
-      "description": "消耗全部刃元，下回合每个造成80%攻击力伤害",
+      "description": "消耗全部，下回合每个刃元80%",
       "effects": [
         {
           "op": "delay",
@@ -1794,7 +1794,7 @@
       "tier": 2,
       "kind": "recipe",
       "op": "random",
-      "description": "每个刃元造成35%攻击力伤害，60%概率追加35%攻击力伤害",
+      "description": "消耗自身全部刃元。每个刃元造成相当于自身攻击力35%的伤害，60%概率追加同伤害，不附印记",
       "effects": [
         {
           "op": "random",
@@ -1850,7 +1850,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "markExtra",
-      "description": "每3层印记额外生成1个刃元",
+      "description": "移除全部印记生成等量刃元，每3层额外1个",
       "effects": [
         {
           "op": "markExtra",
@@ -1899,7 +1899,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "markExtra",
-      "description": "每层印记额外造成30%攻击力伤害，额外升温10°C",
+      "description": "移除目标全部刃元印记，生成与移除层数相同数量的刃元，每层额外30%伤害，升温+10°C",
       "effects": [
         {
           "op": "markExtra",
@@ -1948,7 +1948,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "markExtra",
-      "description": "每层印记额外提供25%攻击力护盾",
+      "description": "移除目标全部刃元印记，生成与移除层数相同数量的刃元，每层额外25%护盾",
       "effects": [
         {
           "op": "markExtra",
@@ -1997,7 +1997,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "markExtra",
-      "description": "至少6层印记时返还1Wh",
+      "description": "移除目标全部刃元印记，生成与移除层数相同数量的刃元，至少6层返1Wh",
       "effects": [
         {
           "op": "markExtra",
@@ -2046,7 +2046,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "markExtra",
-      "description": "每2层印记生成1个刃元，再正常坍缩",
+      "description": "消耗目标全部刃元印记，每层造成相当于自身攻击力50%的伤害，每2层生成1个刃元元",
       "effects": [
         {
           "op": "markExtra",
@@ -2095,7 +2095,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "shield",
-      "description": "每个刃元提供80%攻击力护盾，额外升温20°C",
+      "description": "消耗自身全部刃元。每个刃元提供相当于自身攻击力80%的护盾，额外升温20°C",
       "effects": [
         {
           "op": "shield",
@@ -2144,7 +2144,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "shield",
-      "description": "每个刃元提供40%攻击力护盾，下回合再次获得等量护盾",
+      "description": "消耗自身全部刃元，每个刃元提供相当于自身攻击力40%的护盾，下回合再次获得等量",
       "effects": [
         {
           "op": "shield",
@@ -2204,7 +2204,7 @@
       "tier": 2,
       "kind": "recipe",
       "op": "overflowBoost",
-      "description": "本回合溢流单体伤害+20%攻击力；每第3个溢流刃元额外攻击一次",
+      "description": "本回合每个溢流刃元的伤害倍率增加20个百分点，每第3个溢流追加攻击",
       "effects": [
         {
           "op": "overflowBoost",
@@ -2249,7 +2249,7 @@
       "tier": 2,
       "kind": "recipe",
       "op": "overflowBoost",
-      "description": "本回合溢流单体伤害+20%攻击力；结算温度达到70°C时伤害翻倍",
+      "description": "本回合每个溢流刃元的伤害倍率增加20个百分点，结算温度≥70°C伤害翻倍",
       "effects": [
         {
           "op": "overflowBoost",
@@ -2294,7 +2294,7 @@
       "tier": 2,
       "kind": "recipe",
       "op": "overflowBoost",
-      "description": "本回合溢流单体伤害+20%攻击力；溢流伤害同时提供等量护盾",
+      "description": "本回合每个溢流刃元的伤害倍率增加20个百分点，每个刃元同时提供等同伤害护盾",
       "effects": [
         {
           "op": "overflowBoost",
@@ -2339,7 +2339,7 @@
       "tier": 2,
       "kind": "recipe",
       "op": "overflowBoost",
-      "description": "本回合溢流单体伤害+20%攻击力；每3个溢流刃元下回合生成1个",
+      "description": "本回合每个溢流刃元的伤害倍率增加20个百分点，每结算3个溢流刃元下回合生成1个刃元",
       "effects": [
         {
           "op": "overflowBoost",
@@ -2384,7 +2384,7 @@
       "tier": 2,
       "kind": "recipe",
       "op": "overflowBoost",
-      "description": "本回合溢流单体伤害+20%攻击力；溢流延迟至下回合结束，伤害翻倍",
+      "description": "本回合每个溢流刃元的伤害倍率增加20个百分点，溢流延迟下回合末，伤害翻倍",
       "effects": [
         {
           "op": "overflowBoost",
@@ -2429,7 +2429,7 @@
       "tier": 2,
       "kind": "recipe",
       "op": "overflowBoost",
-      "description": "本回合溢流单体伤害+20%攻击力；每个溢流刃元50%概率追加攻击",
+      "description": "本回合每个溢流刃元的伤害倍率增加20个百分点，每个刃元50%概率追加攻击",
       "effects": [
         {
           "op": "overflowBoost",
@@ -2474,7 +2474,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "damage",
-      "description": "释放全部刃元，每个造成35% ATK伤害，命中附加2层递损。",
+      "description": "消耗自身全部刃元。每个刃元造成相当于自身攻击力35%的伤害，附加2递损",
       "effects": [
         {
           "op": "damage",
@@ -2524,7 +2524,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "damage",
-      "description": "释放全部刃元，每个造成35% ATK伤害，命中附加1层热蚀。",
+      "description": "消耗自身全部刃元。每个刃元造成相当于自身攻击力35%的伤害，附加1热蚀",
       "effects": [
         {
           "op": "damage",
@@ -2574,7 +2574,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "damage",
-      "description": "释放全部刃元，每个造成35% ATK伤害，命中附加1层解构。",
+      "description": "消耗自身全部刃元。每个刃元造成相当于自身攻击力35%的伤害，附加1解构",
       "effects": [
         {
           "op": "damage",
@@ -2624,7 +2624,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "damage",
-      "description": "释放全部刃元，每个造成35% ATK伤害，命中附加1层汲取。",
+      "description": "消耗自身全部刃元。每个刃元造成相当于自身攻击力35%的伤害，附加1汲取",
       "effects": [
         {
           "op": "damage",
@@ -2674,7 +2674,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "damage",
-      "description": "释放全部刃元，每个造成35% ATK伤害，命中附加1层潜损。",
+      "description": "消耗自身全部刃元。每个刃元造成相当于自身攻击力35%的伤害，附加1潜损",
       "effects": [
         {
           "op": "damage",
@@ -2724,7 +2724,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "damage",
-      "description": "释放全部刃元，每个造成35% ATK伤害，命中附加2层病毒。",
+      "description": "消耗自身全部刃元。每个刃元造成相当于自身攻击力35%的伤害，附加2病毒",
       "effects": [
         {
           "op": "damage",
@@ -2774,7 +2774,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "damage",
-      "description": "释放全部刃元，每个造成35% ATK伤害，命中附加1层奇点。",
+      "description": "消耗自身全部刃元。每个刃元造成相当于自身攻击力35%的伤害，附加1奇点",
       "effects": [
         {
           "op": "damage",
@@ -2824,7 +2824,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "resource",
-      "description": "生成4个刃元，附加4层病毒",
+      "description": "生成4个，附加4病毒",
       "effects": [
         {
           "op": "resource",
@@ -2872,7 +2872,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "resource",
-      "description": "生成4个刃元，附加4层解构",
+      "description": "生成4个，附加4解构",
       "effects": [
         {
           "op": "resource",
@@ -2920,7 +2920,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "overflowBoost",
-      "description": "本回合每个溢流刃元伤害+20% ATK，命中附加2层病毒",
+      "description": "本回合每个溢流刃元的伤害倍率增加20个百分点，每个刃元附加2病毒",
       "effects": [
         {
           "op": "overflowBoost",
@@ -2965,7 +2965,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "overflowBoost",
-      "description": "本回合每个溢流刃元伤害+20% ATK，命中附加1层解构",
+      "description": "本回合每个溢流刃元的伤害倍率增加20个百分点，每个刃元附加1解构",
       "effects": [
         {
           "op": "overflowBoost",
@@ -3010,7 +3010,7 @@
       "tier": 1,
       "kind": "recipe",
       "op": "overflowBoost",
-      "description": "本回合每个溢流刃元伤害+20% ATK，命中附加1层奇点",
+      "description": "本回合每个溢流刃元的伤害倍率增加20个百分点，每个刃元附加1奇点",
       "effects": [
         {
           "op": "overflowBoost",
@@ -3055,7 +3055,7 @@
       "kind": "recipe",
       "tier": 1,
       "op": "markStatus",
-      "description": "移除全部印记生成等量刃元，每层附加1病毒",
+      "description": "移除目标全部刃元印记，生成与移除层数相同数量的刃元，每层附加1病毒",
       "effects": [
         {
           "op": "markStatus",
@@ -3103,7 +3103,7 @@
       "kind": "recipe",
       "tier": 1,
       "op": "markStatus",
-      "description": "移除全部印记生成等量刃元，每2层附加1失稳",
+      "description": "移除目标全部刃元印记，生成与移除层数相同数量的刃元，每2层附加1失稳",
       "effects": [
         {
           "op": "markStatus",
@@ -3151,7 +3151,7 @@
       "kind": "recipe",
       "tier": 1,
       "op": "markRecall",
-      "description": "正常回收并立即结算全部潜损",
+      "description": "移除目标全部刃元印记，生成与移除层数相同数量的刃元，立即结算全部潜损",
       "effects": [
         {
           "op": "markRecall",
@@ -3199,7 +3199,7 @@
       "kind": "recipe",
       "tier": 1,
       "op": "markBurst",
-      "description": "正常坍缩并立即结算病毒，不减少层数",
+      "description": "消耗目标全部刃元印记，每层造成相当于自身攻击力50%的伤害，立即结算病毒不减层",
       "effects": [
         {
           "op": "markBurst",
@@ -3244,7 +3244,7 @@
       "card": "REI0",
       "name": "防御反馈",
       "family": "壁垒",
-      "description": "生成4刃元，本回合首次完全格挡再生成5个",
+      "description": "生成4个，首次完全格挡再生成5个",
       "effects": [
         {
           "op": "resource",
@@ -3298,7 +3298,7 @@
       "card": "REI4",
       "name": "御刃领域",
       "family": "壁垒",
-      "description": "正常护盾，本回合完全格挡投射3临时刃，每刃35% ATK，最多3次",
+      "description": "消耗自身全部刃元，每个刃元提供相当于自身攻击力40%的护盾，完全格挡投射3临时刃元每个35%，最多3次",
       "effects": [
         {
           "op": "shield",
@@ -3358,7 +3358,7 @@
       "card": "REI4",
       "name": "逆向感染",
       "family": "异常",
-      "description": "正常护盾，本回合每次被攻击附加攻击者3病毒",
+      "description": "消耗自身全部刃元，每个刃元提供相当于自身攻击力40%的护盾，本回合每次被攻击附加攻击者3病毒",
       "effects": [
         {
           "op": "shield",
@@ -3418,7 +3418,7 @@
       "card": "REI4",
       "name": "因果屏障",
       "family": "时序",
-      "description": "正常护盾，本回合攻击者结算后获得3迟滞",
+      "description": "消耗自身全部刃元，每个刃元提供相当于自身攻击力40%的护盾，本回合攻击者结算后获得3迟滞",
       "effects": [
         {
           "op": "shield",
@@ -3478,7 +3478,7 @@
       "card": "REI0",
       "name": "意识复写",
       "family": "递归",
-      "description": "生成4刃元，生成自身临时副本，副本无复写",
+      "description": "生成4个并复制自身临时卡，副本无复写",
       "effects": [
         {
           "op": "resource",
@@ -3526,7 +3526,7 @@
       "card": "REI0",
       "name": "终末生成",
       "family": "超频",
-      "description": "生成18刃元，注销",
+      "description": "生成18个，注销",
       "effects": [
         {
           "op": "resource",
@@ -3574,7 +3574,7 @@
       "card": "REI0",
       "name": "意识脱载",
       "family": "异常",
-      "description": "生成4刃元，主动弃置也执行",
+      "description": "生成4个，主动弃置也执行",
       "effects": [
         {
           "op": "resource",
@@ -3618,7 +3618,7 @@
       "card": "REI2",
       "name": "指令重生",
       "family": "原初",
-      "description": "正常回收，生成0Wh临时万象归一，每刃20% ATK",
+      "description": "移除目标全部刃元印记，生成与移除层数相同数量的刃元，生成0Wh临时万象归一，每个刃元20%",
       "effects": [
         {
           "op": "markRecall",
@@ -3684,7 +3684,7 @@
       "card": "REI4",
       "name": "屏障复写",
       "family": "递归",
-      "description": "正常护盾，生成临时防御指令，提供本次基础护盾40%",
+      "description": "消耗自身全部刃元，每个刃元提供相当于自身攻击力40%的护盾，生成临时防御指令提供本次40%护盾",
       "effects": [
         {
           "op": "shield",
@@ -3744,7 +3744,7 @@
       "id": "twin-gen",
       "card": "REI0",
       "name": "双生意识",
-      "description": "生成4刃元，队友首次主动攻击再生成5个",
+      "description": "生成4个，队友首次主动攻击再生成5个",
       "effects": [
         {
           "op": "resource",
@@ -3798,7 +3798,7 @@
       "id": "beacon-gen",
       "card": "REI0",
       "name": "信号入侵",
-      "description": "生成4刃元，附加4信标",
+      "description": "生成4个，附加4信标",
       "effects": [
         {
           "op": "resource",
@@ -3846,7 +3846,7 @@
       "id": "twin-blade",
       "card": "REI1",
       "name": "双生刃灵",
-      "description": "正常释放，队友首次攻击投射等量临时刃，每刃20% ATK",
+      "description": "消耗自身全部刃元。每个刃元造成相当于自身攻击力35%的伤害，队友首次主动攻击投射等量临时刃元20%",
       "effects": [
         {
           "op": "damage",
@@ -3907,7 +3907,7 @@
       "id": "beacon-hit",
       "card": "REI1",
       "name": "意识标定",
-      "description": "每刃35% ATK，附加1信标",
+      "description": "消耗自身全部刃元。每个刃元造成相当于自身攻击力35%的伤害，附加1信标",
       "effects": [
         {
           "op": "damage",
@@ -3957,7 +3957,7 @@
       "id": "ally-draw",
       "card": "REI2",
       "name": "共享回路",
-      "description": "每回收4层印记，队友抽1张",
+      "description": "移除目标全部刃元印记，生成与移除层数相同数量的刃元，每4层为指定队友抽1张",
       "effects": [
         {
           "op": "allyDraw",
@@ -4004,7 +4004,7 @@
       "id": "ally-burst",
       "card": "REI3",
       "name": "共鸣引爆",
-      "description": "正常坍缩，本回合队友攻击消耗1印记造成80% ATK，最多6次",
+      "description": "消耗目标全部刃元印记，每层造成相当于自身攻击力50%的伤害，本回合队友攻击消耗1印记造成80%，最多6次",
       "effects": [
         {
           "op": "markBurst",
@@ -4065,7 +4065,7 @@
       "id": "ally-shield",
       "card": "REI4",
       "name": "共享屏障",
-      "description": "正常护盾，其他队友获得50%护盾",
+      "description": "消耗自身全部刃元，每个刃元提供相当于自身攻击力40%的护盾，其他队友获得50%",
       "effects": [
         {
           "op": "shield",
@@ -4117,7 +4117,7 @@
       "id": "ally-over",
       "card": "REI5",
       "name": "协同投射",
-      "description": "正常增幅，队友攻击提前释放2溢流且翻倍",
+      "description": "本回合每个溢流刃元的伤害倍率增加20个百分点，队友主动攻击提前释放2个溢流刃元且翻倍",
       "effects": [
         {
           "op": "overflowBoost",
@@ -4171,7 +4171,7 @@
       "id": "beacon-over",
       "card": "REI5",
       "name": "共鸣洪流",
-      "description": "正常增幅，每溢流命中附加1信标",
+      "description": "本回合每个溢流刃元的伤害倍率增加20个百分点，每个刃元附加1信标",
       "effects": [
         {
           "op": "overflowBoost",
@@ -4216,7 +4216,7 @@
       "id": "entity-gen",
       "card": "REI0",
       "name": "自主意识",
-      "description": "生成4刃元，每回合开始生成3刃元；独核，额外1Wh",
+      "description": "生成4个，每回合开始生成3个，独核驻程，费用+1Wh",
       "effects": [
         {
           "op": "resource",
@@ -4274,7 +4274,7 @@
       "id": "entity-blade",
       "card": "REI1",
       "name": "永恒刃域",
-      "description": "部署全部刃元，持续3回合，每回合末每刃28% ATK，容量12",
+      "description": "部署全部，持续3回合，每回合末每个刃元造成相当于自身攻击力28%的伤害，新刃优先注入，容量12，独核",
       "effects": [
         {
           "op": "spawnEntity",
@@ -4334,7 +4334,7 @@
       "id": "entity-burst",
       "card": "REI3",
       "name": "灾变核心",
-      "description": "消耗全部印记，持续3回合，每回合末每层25% ATK（当前单目标）",
+      "description": "消耗印记创建3回合实体，每回合全体每层25%",
       "effects": [
         {
           "op": "spawnEntity",
@@ -4387,7 +4387,7 @@
       "id": "entity-shield",
       "card": "REI4",
       "name": "自主壁垒",
-      "description": "部署全部刃元，持续3回合，每回合开始每刃25% ATK护盾",
+      "description": "部署全部刃元3回合，每回合开始每个刃元提供相当于自身攻击力25%的护盾，独核",
       "effects": [
         {
           "op": "spawnEntity",
@@ -4446,7 +4446,7 @@
       "id": "entity-over",
       "card": "REI5",
       "name": "溢流奇点",
-      "description": "正常增幅，累计12次溢流命中生成持续3回合的奇点，每回合末120% ATK",
+      "description": "本回合每个溢流刃元的伤害倍率增加20个百分点，每累计12个溢流刃元生成3回合实体，每回合120%，独核驻程",
       "effects": [
         {
           "op": "overflowBoost",
@@ -4755,7 +4755,7 @@
       },
       "field": "rate",
       "mode": "set",
-      "description": "病毒每层20% ATK",
+      "description": "病毒每层20% 攻击力",
       "ranges": [
         [
           20,
@@ -5731,7 +5731,7 @@
       "kind": "recipe",
       "tier": 1,
       "op": "damage",
-      "description": "每刃35%，等量镜像20%不附印记",
+      "description": "消耗自身全部刃元。每个刃元造成相当于自身攻击力35%的伤害，等量镜像20%不附印记",
       "effects": [
         {
           "op": "damage",
@@ -5785,7 +5785,7 @@
       "kind": "recipe",
       "tier": 1,
       "op": "markGroup",
-      "description": "每层50%，每3层额外50%",
+      "description": "消耗目标全部刃元印记。每层造成相当于自身攻击力50%的伤害，每3层额外50%",
       "effects": [
         {
           "op": "markGroup",
@@ -5833,7 +5833,7 @@
       "kind": "recipe",
       "tier": 1,
       "op": "markShieldBurst",
-      "description": "正常坍缩，获得实际伤害50%护盾",
+      "description": "消耗目标全部刃元印记，每层造成相当于自身攻击力50%的伤害，获得实际伤害50%护盾",
       "effects": [
         {
           "op": "markShieldBurst",
@@ -5877,7 +5877,7 @@
       "kind": "recipe",
       "tier": 1,
       "op": "shield",
-      "description": "正常护盾，回合末不消失",
+      "description": "消耗自身全部刃元，每个刃元提供相当于自身攻击力40%的护盾，回合末不消失",
       "effects": [
         {
           "op": "shield",
@@ -5929,7 +5929,7 @@
       "kind": "recipe",
       "tier": 1,
       "op": "shield",
-      "description": "正常护盾，完全击破时对攻击者造成初始护盾100%伤害",
+      "description": "消耗自身全部刃元，每个刃元提供相当于自身攻击力40%的护盾，完全击破时对攻击者造成初始护盾100%伤害",
       "effects": [
         {
           "op": "shield",
@@ -5981,7 +5981,7 @@
       "kind": "recipe",
       "tier": 1,
       "op": "markBurst",
-      "description": "正常坍缩，消耗全部热蚀，每层额外40%",
+      "description": "消耗目标全部刃元印记，每层造成相当于自身攻击力50%的伤害，消耗全部热蚀，每层额外40%",
       "effects": [
         {
           "op": "markBurst",
@@ -6029,7 +6029,7 @@
       "kind": "recipe",
       "tier": 1,
       "op": "markShieldBurst",
-      "description": "正常坍缩，护盾伤害+100%",
+      "description": "消耗目标全部刃元印记，每层造成相当于自身攻击力50%的伤害，护盾伤害+100%",
       "effects": [
         {
           "op": "markShieldBurst",
@@ -6073,7 +6073,7 @@
       "kind": "recipe",
       "tier": 1,
       "op": "shield",
-      "description": "正常护盾，每3刃对全体附加1失稳",
+      "description": "消耗自身全部刃元，每个刃元提供相当于自身攻击力40%的护盾，每消耗3个刃元对全体附加1失稳",
       "effects": [
         {
           "op": "shield",
@@ -6126,7 +6126,7 @@
       "kind": "recipe",
       "tier": 1,
       "op": "markRandom",
-      "description": "每层50%，50%概率追加50%",
+      "description": "消耗目标全部刃元印记。每层造成相当于自身攻击力50%的伤害，50%概率追加50%",
       "effects": [
         {
           "op": "markRandom",
@@ -6169,7 +6169,7 @@
       "kind": "recipe",
       "tier": 1,
       "op": "markSchedule",
-      "description": "正常回收，下回合再生成等量",
+      "description": "移除目标全部刃元印记，生成与移除层数相同数量的刃元，下回合再生成等量",
       "effects": [
         {
           "op": "markSchedule",
@@ -6217,7 +6217,7 @@
       "kind": "recipe",
       "tier": 1,
       "op": "markBurst",
-      "description": "每层200%，立即结束玩家回合",
+      "description": "消耗目标全部刃元印记。每层造成相当于自身攻击力200%的伤害，立即结束玩家回合",
       "effects": [
         {
           "op": "markBurst",
@@ -6356,7 +6356,7 @@
       "kind": "recipe",
       "tier": 1,
       "op": "shield",
-      "description": "正常护盾，每6刃返1Wh，不超过费用",
+      "description": "消耗自身全部刃元，每个刃元提供相当于自身攻击力40%的护盾，每消耗6个刃元返1Wh，不超过费用",
       "effects": [
         {
           "op": "shield",
