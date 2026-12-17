@@ -12,7 +12,7 @@ registerPatch('future',(e,m)=>[e,{op:'delay',n:100,children:[{op:e.op,n:m.value}
 registerPatch('delay',(e,m)=>({op:'delay',n:100+m.value,children:[e]}));
 registerPatch('persist',(e,m)=>({op:'persist',n:m.value,children:[e]}));
 registerPatch('random',(e,m)=>({op:'random',n:m.value,children:[e]}));
-export function compile(card,slots){if(!Array.isArray(slots)||slots.length>3)throw Error('最多三个MOD槽位');let active=slots.filter(Boolean);if(new Set(active.map(m=>m.id)).size!==active.length)throw Error('不可重复装备同名MOD');if(card.frame==='REI'){if(active.filter(m=>m.kind!=='aux').length>1)throw Error('只能装备一个核心MOD');if(active.filter(m=>m.kind==='aux').length>2)throw Error('最多两个辅助MOD');if(slots[0]?.kind==='aux'&&slots.length===3)throw Error('核心槽不能装备辅助MOD');if(slots.slice(1).some(m=>m&&m.kind!=='aux'))throw Error('辅助槽只能装备辅助MOD')}let c=clone(card);for(const m of slots.filter(Boolean).sort((a,b)=>Number(a.kind==='aux')-Number(b.kind==='aux'))){if(!Number.isFinite(m.value)||m.value<0)throw Error('Invalid MOD value');if(m.excludeREI&&c.frame==='REI')throw Error('旧版MOD');if(m.card&&m.card!==c.id)throw Error('卡牌不兼容');if(m.kind==='aux'){let before=JSON.stringify([c.effects,c.cost,c.heat,c.exhaustDraw]);applyAux(c,m);if(before===JSON.stringify([c.effects,c.cost,c.heat,c.exhaustDraw]))throw Error('辅助MOD未产生有效变化: '+m.name);continue}if(m.frame&&m.frame!==c.frame)throw Error('机体不兼容');if(m.kind==='recipe'){c.effects=clone(m.effects);c.cost+=m.costDelta||0;c.heat+=m.heatDelta||0;c.description=m.description;c.onDiscard=!!m.onDiscard;continue}if(m.frame&&m.frame!==c.frame)throw Error('机体不兼容');if(m.kind==='append'){c.effects.push({op:m.op,n:m.value});continue}let fn=patches.get(m.kind);if(!fn)throw Error('Unknown patch '+m.kind);let found=false;function walk(es){return es.flatMap(e=>{if(e.children)return {...e,children:walk(e.children)};if(e.op!==m.op)return e;found=true;return fn(e,m)})}c.effects=walk(c.effects);if(!found)throw Error('不兼容: '+m.name)}c.compiledMods=active.map(m=>({id:m.id,name:m.name,value:m.value}));return c}
+export function compile(card,slots){if(!Array.isArray(slots)||slots.length>3)throw Error('最多三个MOD槽位');let active=slots.filter(Boolean);if(new Set(active.map(m=>m.id)).size!==active.length)throw Error('不可重复装备同名MOD');if(card.frame==='REI'){if(active.filter(m=>m.kind!=='aux').length>1)throw Error('只能装备一个核心MOD');if(active.filter(m=>m.kind==='aux').length>2)throw Error('最多两个辅助MOD');if(slots[0]?.kind==='aux'&&slots.length===3)throw Error('核心槽不能装备辅助MOD');if(slots.slice(1).some(m=>m&&m.kind!=='aux'))throw Error('辅助槽只能装备辅助MOD')}let c=clone(card);for(const m of slots.filter(Boolean).sort((a,b)=>Number(a.kind==='aux')-Number(b.kind==='aux'))){if(!Number.isFinite(m.value)||m.value<0)throw Error('Invalid MOD value');if(m.excludeREI&&c.frame==='REI')throw Error('旧版MOD');if(m.card&&m.card!==c.id)throw Error('卡牌不兼容');if(m.kind==='aux'){let before=JSON.stringify([c.effects,c.cost,c.heat,c.exhaustDraw]);applyAux(c,m);if(before===JSON.stringify([c.effects,c.cost,c.heat,c.exhaustDraw]))throw Error('辅助MOD未产生有效变化: '+m.name);continue}if(m.frame&&m.frame!==c.frame)throw Error('机体不兼容');if(m.kind==='recipe'){c.effects=clone(m.effects);c.cost+=m.costDelta||0;c.heat+=m.heatDelta||0;c.description=m.description;c.onDiscard=!!m.onDiscard;continue}if(m.frame&&m.frame!==c.frame)throw Error('机体不兼容');if(m.kind==='append'){c.effects.push({op:m.op,n:m.value});continue}let fn=patches.get(m.kind);if(!fn)throw Error('Unknown patch '+m.kind);let found=false;function walk(es){return es.flatMap(e=>{if(e.children)return {...e,children:walk(e.children)};if(e.op!==m.op)return e;found=true;return fn(e,m)})}c.effects=walk(c.effects);if(!found)throw Error('不兼容: '+m.name)}if(c.frame==='REI')c.description=describeCard(c);c.compiledMods=active.map(m=>({id:m.id,name:m.name,value:m.value}));return c}
 export function state(cap,res,heat,energy,seed=12345,frame='',attack=100){return {attack,frame,enemy:{hp:20000,shield:3000,status:{},batches:{}},playerHP:2000,enemyAttack:100,enemyAction:'attack',hpDamage:0,shieldDamage:0,overflow:0,overflowDamage:0,overflowPower:20,overflowMode:'',hotMultiplier:2,overflowStatuses:[],overflowDelay:[],marks:0,otherMarks:0,cap,res:Math.max(0,Math.min(cap,res)),heat,energy,damage:0,shield:0,draw:0,heal:0,turn:1,queue:[],entities:[],entitySerial:0,overflowCounters:[],subscriptions:[],cards:{hand:[],deck:[],discard:[],exhaust:[],serial:0,active:null,enabled:false},source:'',eventDepth:0,log:[],events:0,seed:seed>>>0,lock:0,generated:0,consumed:0,paid:0,refunded:0}}
 function rng(s){s.seed=(Math.imul(s.seed,1664525)+1013904223)>>>0;return s.seed/4294967296}
 function budget(s){if(++s.events>500)throw Error('Event limit')}
@@ -112,3 +112,52 @@ function captureOrigin(s){return {source:s.source,attack:s.attack}}
 function withOrigin(s,origin,fn){if(!origin)return fn();let prev=captureOrigin(s);Object.assign(s,origin);try{return fn()}finally{Object.assign(s,prev)}}
 
 export function teamSelectEnemy(t,id){atomic(t,d=>{let e=d.enemies.find(x=>x.id===id&&x.hp>0);if(!e)throw Error('Invalid target');d.enemy=e;d.targetId=e.id;for(const a of d.actors)bindActor(d,a)})}
+
+export function describeCard(c){
+const pct=n=>Number(Number(n).toFixed(4))+'%', label=id=>statusDefs[id]?.label||id;
+const status=(e,n)=>{let t='附加'+n+'层'+label(e.status);if(e.status==='virus')t+='（敌方回合开始时，每层造成相当于施加者攻击力'+pct(e.rate??15)+'的伤害，结算后'+(e.skipDecay?'前'+e.skipDecay+'次保留全部层数，之后清零':'清零')+'）';if(e.status==='delay')t+='（敌方回合结束时，每层造成相当于施加者攻击力'+pct(e.rate??40)+'的伤害）';if(e.potency!==undefined)t+='，单层效果倍率为'+pct(e.potency);if(e.threshold)t+='，达到'+e.threshold+'层触发奇点爆炸';if(e.burst)t+='，爆炸伤害倍率为'+pct(e.burst);if(e.extraChance)t+='，有'+pct(e.extraChance)+'概率额外附加1层';if(e.early)t+='，立即结算'+pct(e.early)+'的伤害';if(e.spread)t+='，目标死亡时将剩余病毒转移至另一存活敌人';if(e.broadcast)t+='，其他存活敌人获得一半层数，向下取整';return t};
+const amount=n=>'相当于自身攻击力'+pct(n);
+const event=e=>({turnStart:'玩家回合开始',turnEnd:'玩家回合结束',fullBlock:'完全抵挡敌人攻击后',enemyAttack:'受到敌人攻击后',allyAttack:'其他角色触发攻击后',shieldBroken:'护盾被完全击破后'}[e]||'未识别触发时机');
+const entity=e=>(e.unique?'创建独核实体':'创建实体')+'，'+(e.permanent?'持续至战斗结束':'最多触发'+(e.turns??3)+'次')+(e.cap!==undefined?'，容量为'+e.cap:'')+(e.inject?'，新生成的刃元优先注入实体':'')+'；'+event(e.event||'turnEnd')+'时：'+nodes(e.children||[]);
+function nodes(es,scale=1,unit='出牌时持有的刃元'){return es.map(e=>one(e,scale,unit)).join('；')}
+function one(e,k=1,unit='出牌时持有的刃元'){let n=e.n*k,t='',each=e.scale==='resource'?'每个'+unit:'';
+switch(e.op){
+case 'resource':return '生成'+n+'个刃元'+(e.emptyBonus?'；自身没有刃元时额外生成'+e.emptyBonus+'个刃元':'');
+case 'damage':t=each+'对'+(e.target==='all'?'所有存活敌人':'当前目标')+'造成'+amount(n)+'的伤害';if(each&&e.target!=='all')t+=e.noMark?'，不附加刃元印记':'，每次命中附加1层刃元印记';if(e.status)t+='，每次命中'+status(e,e.stacks||1);if(e.pierce)t+='，'+pct(e.pierce)+'伤害穿透护盾（目标具有解构时）';return t;
+case 'shield':return each+'提供'+amount(n)+'的护盾';
+case 'consume':return e.retain?'消耗出牌时持有刃元的'+pct(100-e.retain)+'，消耗数量向上取整':'消耗出牌时持有的全部刃元';
+case 'status':return '对当前目标'+status(e,n);
+case 'markStatus':return '目标每有'+e.n+'层刃元印记，'+status(e,e.stacks||1);
+case 'markRecall':return '清除目标全部刃元印记，每层生成'+e.n+'个刃元';
+case 'markKeep':return '保留目标全部刃元印记，每层生成'+n+'个刃元';
+case 'markBurst':return '消耗目标全部刃元印记，每层造成'+amount(n)+'的伤害';
+case 'markGroup':return '目标每有'+e.group+'层刃元印记，额外造成'+amount(n)+'的伤害';
+case 'markExtra':return e.mode==='resource'?'目标每有'+n+'层刃元印记，额外生成1个刃元':e.mode==='energy'?'目标至少有'+n+'层刃元印记时返还1Wh电量':'目标每层刃元印记额外'+(e.mode==='shield'?'提供'+amount(n)+'的护盾':'造成'+amount(n)+'的伤害');
+case 'markShieldBurst':return '消耗目标全部刃元印记，每层造成'+amount(n)+'的伤害'+(e.shieldMultiplier?'，基础护盾伤害倍率为'+e.shieldMultiplier+'倍':'')+(e.shieldRatio?'，获得相当于实际生命与护盾伤害总和'+pct(e.shieldRatio)+'的护盾':'');
+case 'markRandom':return '消耗目标全部刃元印记，每层造成'+amount(n)+'的伤害，并有50%概率额外造成一次相同伤害';
+case 'markSchedule':return (e.consume?'消耗':'记录')+'目标当前全部刃元印记，下个玩家回合开始时，每层'+(e.to==='resource'?'生成'+n+'个刃元':'造成'+amount(n)+'的伤害');
+case 'delay':return '下个玩家回合开始时：'+nodes(e.children,n/100,unit);
+case 'random':return '执行以下效果，并有'+pct(n)+'概率额外执行一次（额外攻击不附加刃元印记）：'+nodes(e.children,k,unit);
+case 'settleStatus':return '立即结算目标全部'+label(e.status)+'伤害'+(e.decay===false?'，此次结算不清除层数':'，按正常结算规则处理层数');
+case 'statusBurst':return '消耗目标全部'+label(e.status)+'，每层造成'+amount(n)+'的伤害';
+case 'subscribe':return '在'+(e.turns??1)+'个玩家回合的有效期内，'+event(e.event)+'触发以下效果，最多'+n+'次'+(e.condition?'（目标至少有1层刃元印记时）':'')+'：'+nodes(e.children,k,unit);
+case 'temporaryBlades':return '释放'+(e.fromSnapshot?'与出牌时持有刃元数量相同的':n+'个')+'临时刃元，每个造成'+amount(e.rate??35)+'的伤害'+(e.noMark?'，不附加刃元印记':'，命中附加1层刃元印记');
+case 'markTrigger':return '若目标有刃元印记，消耗1层并造成'+amount(n)+'的伤害';
+case 'releaseOverflow':return '提前释放最多'+n+'个待结算溢流刃元，每个造成当前溢流伤害的2倍';
+case 'overflowBoost':return '本回合每个溢流刃元的伤害倍率增加'+n+'个百分点'+({repeat:'；每结算3个溢流刃元，额外攻击一次',hot:'；结算时温度至少70°C，伤害乘以'+(e.hotMultiplier??2),shield:'；获得等于溢流攻击结算伤害的护盾',recover:'；每结算3个溢流刃元，下回合开始生成1个刃元',delay:'；本回合溢流延迟至下个玩家回合结束，伤害翻倍',random:'；每个溢流刃元有50%概率额外攻击一次'}[e.mode]||'')+(e.status?'；每个溢流刃元命中后'+status(e,e.stacks||1):'');
+case 'spawnEntity':return (e.from==='resource'?'记录出牌时持有的全部刃元并':e.from==='marks'?'消耗目标全部刃元印记并':'')+entity(e).replace('时：','时：').replaceAll('出牌时持有的刃元',e.from==='marks'?'已消耗的刃元印记':'实体内的刃元');
+case 'overflowCounter':return '每累计结算'+n+'个溢流刃元，'+entity(e.entity);
+case 'copyCard':return '生成'+n+'张此卡牌的临时复制，复制不再生成复制'+(e.copyBoost?'，复制卡牌的直接数值效果提升'+pct(e.copyBoost):'');
+case 'createCard':return '生成'+n+'张临时卡牌「'+e.card.name+'」，费用'+e.card.cost+'Wh，升温'+e.card.heat+'°C；'+(e.snapshotShield?'提供相当于每个出牌时持有刃元的攻击力'+pct(40*e.snapshotShield/100)+'的护盾':nodes(e.card.effects||[]));
+case 'exhaustCard':return '使用后将此卡牌移出本场战斗';
+case 'shareShield':return '其他存活队友各获得相当于出牌时每个刃元的攻击力'+pct(40*n/100)+'的护盾';
+case 'allyDraw':return '目标每有'+n+'层刃元印记，第一名其他存活队友抽1张牌';
+case 'shieldRetain':return '本回合剩余护盾保留至下一玩家回合';
+case 'shieldBreakWatch':return '本回合护盾首次被完全击破时，每个出牌时持有的刃元造成'+amount(n)+'的伤害';
+case 'allStatus':return '每有'+n+'个出牌时持有的刃元，对所有存活敌人'+status(e,1);
+case 'resourceRefund':return '每有'+n+'个出牌时持有的刃元，返还1Wh电量';
+case 'endPlayerTurn':return '禁止本回合继续使用卡牌';
+default:return '未支持自动描述的效果：'+e.op;
+}}
+let result=nodes(c.effects);if(c.onDiscard)result+='；主动弃置此卡牌时也执行其效果';if(c.exhaustDraw)result+='；此卡牌移出战斗后抽'+c.exhaustDraw+'张牌';return result+'。';
+}
