@@ -4667,7 +4667,8 @@
       "tier": 0,
       "op": "spawnEntity",
       "match": {
-        "op": "spawnEntity"
+        "op": "spawnEntity",
+        "finite": true
       },
       "field": "turns",
       "mode": "add",
@@ -4793,7 +4794,8 @@
       "op": "spawnEntity",
       "match": {
         "op": "spawnEntity",
-        "has": "cap"
+        "has": "cap",
+        "inject": true
       },
       "field": "cap",
       "mode": "add",
