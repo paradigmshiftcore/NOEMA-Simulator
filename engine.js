@@ -3,6 +3,7 @@ const clone=structuredClone;
 export const effects=new Map(), patches=new Map();
 export function registerEffect(id,fn){if(effects.has(id))throw Error('Duplicate effect '+id);effects.set(id,fn)}
 export function registerPatch(id,fn){if(patches.has(id))throw Error('Duplicate patch '+id);patches.set(id,fn)}
+registerPatch('add',(e,m)=>({...e,n:e.n+m.value}));
 registerPatch('empty',(e,m)=>({...e,emptyBonus:m.value}));
 registerPatch('replace',(e,m)=>({...e,op:m.to,n:e.n*m.value/100}));
 registerPatch('multiply',(e,m)=>({...e,n:e.n*(1+m.value/100)}));
