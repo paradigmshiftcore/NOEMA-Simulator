@@ -3199,7 +3199,7 @@
       "kind": "recipe",
       "tier": 1,
       "op": "markBurst",
-      "description": "消耗目标全部刃元印记，每层造成相当于自身攻击力50%的伤害，立即结算病毒不减层",
+      "description": "消耗目标全部刃元印记，每层造成相当于自身攻击力50%的伤害。立即结算目标全部病毒伤害，此次额外结算不清除病毒层数。",
       "effects": [
         {
           "op": "markBurst",
@@ -5042,7 +5042,7 @@
       "field": "skipDecay",
       "mode": "add",
       "defaultValue": 0,
-      "description": "自身施加病毒首次衰减跳过",
+      "description": "自身通过此卡牌附加的病毒，在首次敌方回合开始结算伤害后保留全部层数；下一次正常结算后清零。",
       "ranges": [
         [
           1,
