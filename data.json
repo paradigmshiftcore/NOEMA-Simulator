@@ -579,7 +579,8 @@
           180,
           200
         ]
-      ]
+      ],
+      "excludeREI": true
     },
     {
       "id": "m1",
@@ -612,7 +613,8 @@
           85,
           100
         ]
-      ]
+      ],
+      "excludeREI": true
     },
     {
       "id": "m2",
@@ -645,7 +647,8 @@
           90,
           100
         ]
-      ]
+      ],
+      "excludeREI": true
     },
     {
       "id": "m3",
@@ -678,7 +681,8 @@
           85,
           100
         ]
-      ]
+      ],
+      "excludeREI": true
     },
     {
       "id": "m4",
@@ -711,7 +715,8 @@
           85,
           100
         ]
-      ]
+      ],
+      "excludeREI": true
     },
     {
       "id": "m5",
@@ -744,7 +749,8 @@
           85,
           100
         ]
-      ]
+      ],
+      "excludeREI": true
     },
     {
       "id": "m6",
@@ -777,7 +783,8 @@
           3,
           4
         ]
-      ]
+      ],
+      "excludeREI": true
     },
     {
       "id": "m7",
@@ -810,7 +817,8 @@
           85,
           100
         ]
-      ]
+      ],
+      "excludeREI": true
     },
     {
       "id": "m8",
@@ -843,7 +851,8 @@
           12,
           15
         ]
-      ]
+      ],
+      "excludeREI": true
     },
     {
       "id": "m10",
@@ -876,7 +885,8 @@
           85,
           100
         ]
-      ]
+      ],
+      "excludeREI": true
     },
     {
       "id": "m11",
@@ -909,7 +919,8 @@
           85,
           100
         ]
-      ]
+      ],
+      "excludeREI": true
     },
     {
       "id": "extra0",
@@ -942,7 +953,8 @@
           85,
           100
         ]
-      ]
+      ],
+      "excludeREI": true
     },
     {
       "id": "extra1",
@@ -975,7 +987,8 @@
           85,
           100
         ]
-      ]
+      ],
+      "excludeREI": true
     },
     {
       "id": "extra3",
@@ -1008,7 +1021,8 @@
           5,
           6
         ]
-      ]
+      ],
+      "excludeREI": true
     },
     {
       "id": "extra4",
@@ -1041,7 +1055,8 @@
           85,
           100
         ]
-      ]
+      ],
+      "excludeREI": true
     },
     {
       "id": "extra5",
@@ -1074,7 +1089,8 @@
           5,
           6
         ]
-      ]
+      ],
+      "excludeREI": true
     },
     {
       "id": "extra6",
@@ -1107,7 +1123,8 @@
           85,
           100
         ]
-      ]
+      ],
+      "excludeREI": true
     },
     {
       "id": "extra7",
@@ -1141,7 +1158,8 @@
           180,
           200
         ]
-      ]
+      ],
+      "excludeREI": true
     },
     {
       "id": "extra8",
@@ -1174,7 +1192,8 @@
           6,
           8
         ]
-      ]
+      ],
+      "excludeREI": true
     },
     {
       "id": "rei24",
@@ -1208,7 +1227,8 @@
           8
         ]
       ],
-      "frame": "REI"
+      "frame": "REI",
+      "excludeREI": true
     },
     {
       "id": "rei25",
@@ -1242,7 +1262,8 @@
           65
         ]
       ],
-      "frame": "REI"
+      "frame": "REI",
+      "excludeREI": true
     },
     {
       "id": "rei26",
@@ -1276,7 +1297,8 @@
           25
         ]
       ],
-      "frame": "REI"
+      "frame": "REI",
+      "excludeREI": true
     },
     {
       "id": "rei28",
@@ -1310,7 +1332,8 @@
           65
         ]
       ],
-      "frame": "REI"
+      "frame": "REI",
+      "excludeREI": true
     },
     {
       "id": "rei29",
@@ -1344,7 +1367,1193 @@
           65
         ]
       ],
-      "frame": "REI"
+      "frame": "REI",
+      "excludeREI": true
+    },
+    {
+      "id": "v2-24",
+      "frame": "REI",
+      "card": "REI0",
+      "name": "并行生成",
+      "family": "递归",
+      "tier": 0,
+      "kind": "recipe",
+      "op": "resource",
+      "description": "生成7个刃元",
+      "effects": [
+        {
+          "op": "resource",
+          "n": 7
+        }
+      ],
+      "heatDelta": 0,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "v2-25",
+      "frame": "REI",
+      "card": "REI0",
+      "name": "极限分裂",
+      "family": "超频",
+      "tier": 1,
+      "kind": "recipe",
+      "op": "resource",
+      "description": "生成12个刃元，额外升温20°C",
+      "effects": [
+        {
+          "op": "resource",
+          "n": 12
+        }
+      ],
+      "heatDelta": 20,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "v2-26",
+      "frame": "REI",
+      "card": "REI0",
+      "name": "空载启动",
+      "family": "循环",
+      "tier": 1,
+      "kind": "recipe",
+      "op": "resource",
+      "description": "生成4个刃元，无刃元时额外生成6个",
+      "effects": [
+        {
+          "op": "resource",
+          "n": 4,
+          "emptyBonus": 6
+        }
+      ],
+      "heatDelta": 0,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "v2-27",
+      "frame": "REI",
+      "card": "REI0",
+      "name": "未来储备",
+      "family": "时序",
+      "tier": 1,
+      "kind": "recipe",
+      "op": "resource",
+      "description": "生成4个刃元，下回合额外生成6个",
+      "effects": [
+        {
+          "op": "resource",
+          "n": 4
+        },
+        {
+          "op": "delay",
+          "n": 100,
+          "children": [
+            {
+              "op": "resource",
+              "n": 6
+            }
+          ]
+        }
+      ],
+      "heatDelta": 0,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "v2-28",
+      "frame": "REI",
+      "card": "REI1",
+      "name": "双重演算",
+      "family": "递归",
+      "tier": 2,
+      "kind": "recipe",
+      "op": "damage",
+      "description": "每个刃元造成35伤害，追加25伤害，不额外附加印记",
+      "effects": [
+        {
+          "op": "damage",
+          "n": 35,
+          "scale": "resource",
+          "noMark": false
+        },
+        {
+          "op": "damage",
+          "n": 25,
+          "scale": "resource",
+          "noMark": true
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ],
+      "heatDelta": 0,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "v2-29",
+      "frame": "REI",
+      "card": "REI1",
+      "name": "红线投射",
+      "family": "超频",
+      "tier": 1,
+      "kind": "recipe",
+      "op": "damage",
+      "description": "每个刃元造成65伤害，额外升温15°C",
+      "effects": [
+        {
+          "op": "damage",
+          "n": 65,
+          "scale": "resource",
+          "noMark": false
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ],
+      "heatDelta": 15,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "v2-30",
+      "frame": "REI",
+      "card": "REI1",
+      "name": "绝对边界",
+      "family": "壁垒",
+      "tier": 2,
+      "kind": "recipe",
+      "op": "shield",
+      "description": "消耗全部刃元，每个提供60护盾",
+      "effects": [
+        {
+          "op": "shield",
+          "n": 60,
+          "scale": "resource"
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ],
+      "heatDelta": 0,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "v2-31",
+      "frame": "REI",
+      "card": "REI1",
+      "name": "无损释放",
+      "family": "循环",
+      "tier": 2,
+      "kind": "recipe",
+      "op": "damage",
+      "description": "每个刃元造成35伤害，保留一半刃元",
+      "effects": [
+        {
+          "op": "damage",
+          "n": 35,
+          "scale": "resource",
+          "noMark": false
+        },
+        {
+          "op": "consume",
+          "n": 0,
+          "retain": 50
+        }
+      ],
+      "heatDelta": 0,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "v2-32",
+      "frame": "REI",
+      "card": "REI1",
+      "name": "未来刃冢",
+      "family": "时序",
+      "tier": 2,
+      "kind": "recipe",
+      "op": "delay",
+      "description": "消耗全部刃元，下回合每个造成80伤害",
+      "effects": [
+        {
+          "op": "delay",
+          "n": 100,
+          "children": [
+            {
+              "op": "damage",
+              "n": 80,
+              "scale": "resource",
+              "noMark": false
+            }
+          ]
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ],
+      "heatDelta": 0,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "v2-33",
+      "frame": "REI",
+      "card": "REI1",
+      "name": "灾变刃雨",
+      "family": "异常",
+      "tier": 2,
+      "kind": "recipe",
+      "op": "random",
+      "description": "每个刃元造成35伤害，60%概率追加35伤害",
+      "effects": [
+        {
+          "op": "random",
+          "n": 60,
+          "children": [
+            {
+              "op": "damage",
+              "n": 35,
+              "scale": "resource",
+              "noMark": false
+            }
+          ]
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ],
+      "heatDelta": 0,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "v2-34",
+      "frame": "REI",
+      "card": "REI1",
+      "name": "永恒刃域",
+      "family": "原初",
+      "tier": 2,
+      "kind": "recipe",
+      "op": "persist",
+      "description": "部署刃域3回合，每回合每个造成28伤害，新刃元优先注入",
+      "effects": [
+        {
+          "op": "persist",
+          "n": 100,
+          "children": [
+            {
+              "op": "damage",
+              "n": 28,
+              "scale": "resource",
+              "noMark": false
+            }
+          ]
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ],
+      "heatDelta": 0,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "v2-35",
+      "frame": "REI",
+      "card": "REI2",
+      "name": "递归回收",
+      "family": "递归",
+      "tier": 1,
+      "kind": "recipe",
+      "op": "markExtra",
+      "description": "每3层印记额外生成1个刃元",
+      "effects": [
+        {
+          "op": "markExtra",
+          "n": 3,
+          "mode": "resource"
+        },
+        {
+          "op": "markRecall",
+          "n": 1
+        }
+      ],
+      "heatDelta": 0,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "v2-36",
+      "frame": "REI",
+      "card": "REI2",
+      "name": "逆流灼烧",
+      "family": "超频",
+      "tier": 1,
+      "kind": "recipe",
+      "op": "markExtra",
+      "description": "每层印记额外造成30伤害，额外升温10°C",
+      "effects": [
+        {
+          "op": "markExtra",
+          "n": 30,
+          "mode": "damage"
+        },
+        {
+          "op": "markRecall",
+          "n": 1
+        }
+      ],
+      "heatDelta": 10,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "v2-37",
+      "frame": "REI",
+      "card": "REI2",
+      "name": "相位回收",
+      "family": "壁垒",
+      "tier": 1,
+      "kind": "recipe",
+      "op": "markExtra",
+      "description": "每层印记额外提供25护盾",
+      "effects": [
+        {
+          "op": "markExtra",
+          "n": 25,
+          "mode": "shield"
+        },
+        {
+          "op": "markRecall",
+          "n": 1
+        }
+      ],
+      "heatDelta": 0,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "v2-38",
+      "frame": "REI",
+      "card": "REI2",
+      "name": "零耗回路",
+      "family": "循环",
+      "tier": 1,
+      "kind": "recipe",
+      "op": "markExtra",
+      "description": "至少6层印记时返还1Wh",
+      "effects": [
+        {
+          "op": "markExtra",
+          "n": 6,
+          "mode": "energy"
+        },
+        {
+          "op": "markRecall",
+          "n": 1
+        }
+      ],
+      "heatDelta": 0,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "v2-39",
+      "frame": "REI",
+      "card": "REI3",
+      "name": "残余重构",
+      "family": "循环",
+      "tier": 1,
+      "kind": "recipe",
+      "op": "markExtra",
+      "description": "每2层印记生成1个刃元，再正常坍缩",
+      "effects": [
+        {
+          "op": "markExtra",
+          "n": 2,
+          "mode": "resource"
+        },
+        {
+          "op": "markBurst",
+          "n": 50
+        }
+      ],
+      "heatDelta": 0,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "v2-40",
+      "frame": "REI",
+      "card": "REI4",
+      "name": "过载装甲",
+      "family": "超频",
+      "tier": 1,
+      "kind": "recipe",
+      "op": "shield",
+      "description": "每个刃元提供80护盾，额外升温20°C",
+      "effects": [
+        {
+          "op": "shield",
+          "n": 80,
+          "scale": "resource"
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ],
+      "heatDelta": 20,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "v2-41",
+      "frame": "REI",
+      "card": "REI4",
+      "name": "未来装甲",
+      "family": "时序",
+      "tier": 1,
+      "kind": "recipe",
+      "op": "shield",
+      "description": "每个刃元提供40护盾，下回合再次获得等量护盾",
+      "effects": [
+        {
+          "op": "shield",
+          "n": 40,
+          "scale": "resource"
+        },
+        {
+          "op": "delay",
+          "n": 100,
+          "children": [
+            {
+              "op": "shield",
+              "n": 40,
+              "scale": "resource"
+            }
+          ]
+        },
+        {
+          "op": "consume",
+          "n": 0
+        }
+      ],
+      "heatDelta": 0,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "v2-42",
+      "frame": "REI",
+      "card": "REI5",
+      "name": "溢流递演",
+      "family": "递归",
+      "tier": 2,
+      "kind": "recipe",
+      "op": "overflowBoost",
+      "description": "本回合溢流单体伤害+20；每第3个溢流刃元额外攻击一次",
+      "effects": [
+        {
+          "op": "overflowBoost",
+          "n": 20,
+          "mode": "repeat"
+        }
+      ],
+      "heatDelta": 0,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "v2-43",
+      "frame": "REI",
+      "card": "REI5",
+      "name": "临界洪流",
+      "family": "超频",
+      "tier": 2,
+      "kind": "recipe",
+      "op": "overflowBoost",
+      "description": "本回合溢流单体伤害+20；结算温度达到70°C时伤害翻倍",
+      "effects": [
+        {
+          "op": "overflowBoost",
+          "n": 20,
+          "mode": "hot"
+        }
+      ],
+      "heatDelta": 0,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "v2-44",
+      "frame": "REI",
+      "card": "REI5",
+      "name": "相位溢流",
+      "family": "壁垒",
+      "tier": 2,
+      "kind": "recipe",
+      "op": "overflowBoost",
+      "description": "本回合溢流单体伤害+20；溢流伤害同时提供等量护盾",
+      "effects": [
+        {
+          "op": "overflowBoost",
+          "n": 20,
+          "mode": "shield"
+        }
+      ],
+      "heatDelta": 0,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "v2-45",
+      "frame": "REI",
+      "card": "REI5",
+      "name": "残余回收",
+      "family": "循环",
+      "tier": 2,
+      "kind": "recipe",
+      "op": "overflowBoost",
+      "description": "本回合溢流单体伤害+20；每3个溢流刃元下回合生成1个",
+      "effects": [
+        {
+          "op": "overflowBoost",
+          "n": 20,
+          "mode": "recover"
+        }
+      ],
+      "heatDelta": 0,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "v2-46",
+      "frame": "REI",
+      "card": "REI5",
+      "name": "未来洪流",
+      "family": "时序",
+      "tier": 2,
+      "kind": "recipe",
+      "op": "overflowBoost",
+      "description": "本回合溢流单体伤害+20；溢流延迟至下回合结束，伤害翻倍",
+      "effects": [
+        {
+          "op": "overflowBoost",
+          "n": 20,
+          "mode": "delay"
+        }
+      ],
+      "heatDelta": 0,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "v2-47",
+      "frame": "REI",
+      "card": "REI5",
+      "name": "异常分裂",
+      "family": "异常",
+      "tier": 2,
+      "kind": "recipe",
+      "op": "overflowBoost",
+      "description": "本回合溢流单体伤害+20；每个溢流刃元50%概率追加攻击",
+      "effects": [
+        {
+          "op": "overflowBoost",
+          "n": 20,
+          "mode": "random"
+        }
+      ],
+      "heatDelta": 0,
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
     }
   ],
   "weights": [
